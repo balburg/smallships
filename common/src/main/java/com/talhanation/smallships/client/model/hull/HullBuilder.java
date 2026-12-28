@@ -3,6 +3,7 @@ package com.talhanation.smallships.client.model.hull;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /**
@@ -24,6 +25,26 @@ public class HullBuilder {
 
     /** A point of a deck outline: position along the keel and half the width there. */
     public record Edge(float x, float half) {
+    }
+
+    /**
+     * An opening for a cannon in both sides of the hull.
+     *
+     * @param x    its middle along the keel
+     * @param sill height of its lower edge
+     * @param head height of its upper edge; above the rail it is an embrasure, open to the sky
+     */
+    public record GunPort(float x, float sill, float head) {
+        /** Half the width, enough for the barrel to be trained fore and aft. */
+        private static final float HALF = 0.27F;
+
+        private float aft() {
+            return this.x - HALF;
+        }
+
+        private float fore() {
+            return this.x + HALF;
+        }
     }
 
     private final PartDefinition parent;
@@ -92,12 +113,67 @@ public class HullBuilder {
         this.beam(material, x0, y0, -z0, x1, y1, -z1, thickness, height);
     }
 
+    /** Beams of the hull's sides, sawn off wherever a gun port is in their way. */
+    public void siding(HullMaterial material, float x0, float y0, float z0, float x1, float y1, float z1, float thickness, float height, GunPort... ports) {
+        for (GunPort port : ports) {
+            float from = Math.max(x0, port.aft());
+            float to = Math.min(x1, port.fore());
+            if (from >= to) continue;
+            float yFrom = Mth.lerp((from - x0) / (x1 - x0), y0, y1);
+            float yTo = Mth.lerp((to - x0) / (x1 - x0), y0, y1);
+            float bottom = (yFrom + yTo - height) / 2.0F;
+            float top = bottom + height;
+            if (bottom >= port.head || top <= port.sill) continue;
+            float zFrom = Mth.lerp((from - x0) / (x1 - x0), z0, z1);
+            float zTo = Mth.lerp((to - x0) / (x1 - x0), z0, z1);
+
+            if (from - x0 > 0.01F) this.siding(material, x0, y0, z0, from, yFrom, zFrom, thickness, height, ports);
+            if (x1 - to > 0.01F) this.siding(material, to, yTo, zTo, x1, y1, z1, thickness, height, ports);
+            // what is left of the plank below and above the opening
+            if (port.sill - bottom > 0.02F) {
+                this.beams(material, from, (bottom + port.sill) / 2.0F, zFrom, to, (bottom + port.sill) / 2.0F, zTo, thickness, port.sill - bottom);
+            }
+            if (top - port.head > 0.02F) {
+                this.beams(material, from, (port.head + top) / 2.0F, zFrom, to, (port.head + top) / 2.0F, zTo, thickness, top - port.head);
+            }
+            return;
+        }
+        this.beams(material, x0, y0, z0, x1, y1, z1, thickness, height);
+    }
+
+    /**
+     * The timber frame of a gun port.
+     *
+     * @param aft  half the width of the hull at its aft edge
+     * @param fore half the width of the hull at its fore edge
+     * @param rail height of the rail, where the posts of an embrasure end
+     */
+    public void portFrame(GunPort port, float aft, float fore, float rail) {
+        final float width = 0.09F;
+        // a hair into the opening, so that the sawn planks do not flicker through
+        final float lip = 0.012F;
+        final float depth = 0.3F;
+        boolean open = port.head > rail;
+        float top = open ? rail + 0.06F : port.head + width;
+        this.beams(HullMaterial.DARK, port.aft() - width, port.sill + lip - width / 2.0F, aft, port.fore() + width, port.sill + lip - width / 2.0F, fore, depth, width);
+        if (!open) {
+            this.beams(HullMaterial.DARK, port.aft() - width, port.head - lip + width / 2.0F, aft, port.fore() + width, port.head - lip + width / 2.0F, fore, depth, width);
+        }
+        this.boxes(HullMaterial.DARK, port.aft() - width, port.sill, aft - depth / 2.0F, port.aft() + lip, top, aft + depth / 2.0F);
+        this.boxes(HullMaterial.DARK, port.fore() - lip, port.sill, fore - depth / 2.0F, port.fore() + width, top, fore + depth / 2.0F);
+    }
+
     public void rope(float x0, float y0, float z0, float x1, float y1, float z1) {
         this.beam(HullMaterial.ROPE, x0, y0, z0, x1, y1, z1, 0.06F, 0.06F);
     }
 
     /** Four rows of planks a side from the keel up to the rail, with darker wales over them. */
     public void strakes(Section[] sections, float keel, float... wales) {
+        this.strakes(sections, keel, new GunPort[0], wales);
+    }
+
+    /** The same with framed gun ports in both sides. */
+    public void strakes(Section[] sections, float keel, GunPort[] ports, float... wales) {
         final int rows = 4;
         for (int i = 0; i < sections.length - 1; i++) {
             Section a = sections[i];
@@ -105,11 +181,14 @@ public class HullBuilder {
             for (int row = 0; row < rows; row++) {
                 float share = (row + 0.5F) / rows;
                 float height = (Math.max(a.rail, b.rail) - keel) / rows + 0.03F;
-                this.beams(HullMaterial.PLANK, a.x, level(a, keel, share), half(a, share), b.x, level(b, keel, share), half(b, share), 0.15F, height);
+                this.siding(HullMaterial.PLANK, a.x, level(a, keel, share), half(a, share), b.x, level(b, keel, share), half(b, share), 0.15F, height, ports);
             }
             for (float wale : wales) {
-                this.beams(HullMaterial.DARK, a.x, level(a, keel, wale), half(a, wale) + 0.09F, b.x, level(b, keel, wale), half(b, wale) + 0.09F, 0.16F, 0.2F);
+                this.siding(HullMaterial.DARK, a.x, level(a, keel, wale), half(a, wale) + 0.09F, b.x, level(b, keel, wale), half(b, wale) + 0.09F, 0.16F, 0.2F, ports);
             }
+        }
+        for (GunPort port : ports) {
+            this.portFrame(port, halfAt(sections, keel, port.aft(), port.sill), halfAt(sections, keel, port.fore(), port.sill), railAt(sections, port.x));
         }
     }
 
@@ -119,6 +198,25 @@ public class HullBuilder {
 
     private static float half(Section section, float share) {
         return section.low + (section.top - section.low) * share;
+    }
+
+    private static float railAt(Section[] sections, float x) {
+        for (int i = 0; i < sections.length - 1; i++) {
+            Section a = sections[i];
+            Section b = sections[i + 1];
+            if (x <= b.x) return Mth.lerp((x - a.x) / (b.x - a.x), a.rail, b.rail);
+        }
+        return sections[sections.length - 1].rail;
+    }
+
+    private static float halfAt(Section[] sections, float keel, float x, float y) {
+        float share = (y - keel) / (railAt(sections, x) - keel);
+        for (int i = 0; i < sections.length - 1; i++) {
+            Section a = sections[i];
+            Section b = sections[i + 1];
+            if (x <= b.x) return Mth.lerp((x - a.x) / (b.x - a.x), half(a, share), half(b, share));
+        }
+        return half(sections[sections.length - 1], share);
     }
 
     /** Deck planks laid across the ship, following the outline; y is their top. */

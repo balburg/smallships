@@ -3,6 +3,7 @@ package com.talhanation.smallships.client.model;
 import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.client.model.hull.HullBuilder;
 import com.talhanation.smallships.client.model.hull.HullBuilder.Edge;
+import com.talhanation.smallships.client.model.hull.HullBuilder.GunPort;
 import com.talhanation.smallships.client.model.hull.HullBuilder.Section;
 import com.talhanation.smallships.client.model.hull.HullMaterial;
 import com.talhanation.smallships.client.model.hull.ShipFrame;
@@ -68,7 +69,9 @@ public class XebecModel extends ShipModel<XebecEntity> {
                 new Section(1.0F, 1.5F, 1.75F, 1.4F), new Section(2.8F, 1.2F, 1.5F, 1.5F),
                 new Section(4.2F, 0.75F, 1.1F, 1.7F), new Section(5.4F, 0.3F, 0.6F, 1.95F),
                 new Section(6.0F, 0.08F, 0.22F, 2.15F)};
-        hull.strakes(sections, -0.5F, 0.45F, 0.72F, 0.99F);
+        // one for each cannon of the entity, cut down through the rail
+        GunPort[] ports = {new GunPort(-1.7F, 1.14F, 2.0F), new GunPort(-0.195F, 1.14F, 2.0F), new GunPort(1.3F, 1.14F, 2.0F)};
+        hull.strakes(sections, -0.5F, ports, 0.45F, 0.72F, 0.99F);
 
         Edge[] bottom = new Edge[sections.length];
         Edge[] deck = new Edge[sections.length];
@@ -83,7 +86,7 @@ public class XebecModel extends ShipModel<XebecEntity> {
         for (int i = 0; i < sections.length - 1; i++) {
             Section a = sections[i];
             Section b = sections[i + 1];
-            hull.beams(HullMaterial.PAINT, a.x(), a.rail() - 0.18F, a.top() + 0.04F, b.x(), b.rail() - 0.18F, b.top() + 0.04F, 0.16F, 0.22F);
+            hull.siding(HullMaterial.PAINT, a.x(), a.rail() - 0.18F, a.top() + 0.04F, b.x(), b.rail() - 0.18F, b.top() + 0.04F, 0.16F, 0.22F, ports);
         }
 
         // keel, stem and the narrow transom
@@ -94,12 +97,10 @@ public class XebecModel extends ShipModel<XebecEntity> {
             hull.box(HullMaterial.PLANK, -5.5F, -0.5F + row * 0.82F, -half, -5.34F, -0.5F + (row + 1) * 0.82F, half);
         }
 
-        // hatch, and the lids of the gun ports
+        // hatch
         hull.box(HullMaterial.DARK, 1.9F, 0.85F, -0.5F, 2.7F, 0.97F, 0.5F);
         for (int i = 0; i < 3; i++) {
             hull.box(HullMaterial.MAST, 2.0F + i * 0.25F, 0.95F, -0.42F, 2.13F + i * 0.25F, 1.02F, 0.42F);
-            float port = -1.7F + i * 1.5F;
-            hull.boxes(HullMaterial.DARK, port - 0.25F, 1.28F, 1.6F, port + 0.25F, 1.36F, 1.98F);
         }
     }
 
