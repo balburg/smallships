@@ -60,7 +60,7 @@ public class ClientInitializer {
         ShipRenderRegistry.registerSailBanner(DrakkarEntity.class, new DrakkarSailBannerModel());
         ShipRenderRegistry.registerSailBanner(DhowEntity.class, new DhowSailBannerModel());
         ShipRenderRegistry.registerSailBanner(CaravelEntity.class, new CaravelSailBannerModel());
-        ShipRenderRegistry.registerSailBanner(CarrackEntity.class, new ClothSailBannerModel(CarrackSailModel.MAIN));
+        ShipRenderRegistry.registerSailBanner(CarrackEntity.class, new ClothSailBannerModel(CarrackSailModel.MAIN, CarrackSailModel.FORE));
         ShipRenderRegistry.registerSailBanner(WarGalleyEntity.class, new ClothSailBannerModel(WarGalleySailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(XebecEntity.class, new ClothSailBannerModel(XebecSailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(HulkEntity.class, new ClothSailBannerModel(HulkSailModel.MAIN));

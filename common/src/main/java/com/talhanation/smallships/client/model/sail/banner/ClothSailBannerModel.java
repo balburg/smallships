@@ -20,7 +20,7 @@ import org.joml.Vector3f;
 import java.util.List;
 
 /**
- * Banner on a {@link ClothSail}, one surface for either side of the cloth.
+ * Banner on one or more {@link ClothSail}s, one surface for either side of each cloth.
  *
  * The strips are not modeled into place like those of the other sail banners.
  * They are small tiles that are laid onto the surface of the sail before every
@@ -32,22 +32,21 @@ public class ClothSailBannerModel extends SailBannerModel {
     private static final float TILE = BANNER_WIDTH / COLUMNS;
     /** clear of the canvas: its thickness, and the arc a curved sail makes over a flat tile */
     private static final float LIFT = 0.11F;
-
     /** the tiles overlap a little, or the sky shines through the joints on a curved sail */
     private static final float OVERLAP = 1.03F;
 
-    private final ClothSail sail;
+    private final ClothSail[] sails;
     private boolean onCloth;
 
-    public ClothSailBannerModel(ClothSail sail) {
-        super(createBodyLayer());
-        this.sail = sail;
+    public ClothSailBannerModel(ClothSail... sails) {
+        super(createBodyLayer(sails.length * 2));
+        this.sails = sails;
     }
 
-    private static LayerDefinition createBodyLayer() {
+    private static LayerDefinition createBodyLayer(int surfaces) {
         MeshDefinition mesh = new MeshDefinition();
-        for (String side : new String[]{"side_0", "side_1"}) {
-            PartDefinition surface = mesh.getRoot().addOrReplaceChild(side, CubeListBuilder.create(), PartPose.ZERO);
+        for (int side = 0; side < surfaces; side++) {
+            PartDefinition surface = mesh.getRoot().addOrReplaceChild("side_" + side, CubeListBuilder.create(), PartPose.ZERO);
             for (int i = 0; i < ROWS * COLUMNS; i++) {
                 surface.addOrReplaceChild("segment_" + i,
                         CubeListBuilder.create().texOffs(0, 0).addBox(-TILE / 2.0F, -TILE / 2.0F, 0.0F, TILE, TILE, 0.0F), PartPose.ZERO);
@@ -61,22 +60,24 @@ public class ClothSailBannerModel extends SailBannerModel {
         float set = ClothSailModel.getSet(ship);
         this.onCloth = set > 0.0F;
         if (!this.onCloth) return;
-        this.lay(set, 0, 1.0F);
-        this.lay(set, 1, -1.0F);
+        for (int i = 0; i < this.sails.length; i++) {
+            this.lay(this.sails[i], set, i * 2, 1.0F);
+            this.lay(this.sails[i], set, i * 2 + 1, -1.0F);
+        }
         super.render(ship, bannerStack, poseStack, bufferSource, packedLight);
     }
 
-    private void lay(float set, int group, float side) {
+    private void lay(ClothSail sail, float set, int group, float side) {
         List<ModelPart> tiles = this.getSegmentParts(group);
         for (int row = 0; row < ROWS; row++) {
             for (int column = 0; column < COLUMNS; column++) {
                 ModelPart tile = tiles.get(row * COLUMNS + column);
                 // the far side is seen from behind the cloth, so it runs the other way
                 int place = side > 0.0F ? column : COLUMNS - 1 - column;
-                Vector3f left = this.onSail(set, (float) place / COLUMNS, (row + 0.5F) / ROWS);
-                Vector3f right = this.onSail(set, (float) (place + 1) / COLUMNS, (row + 0.5F) / ROWS);
-                Vector3f top = this.onSail(set, (place + 0.5F) / COLUMNS, (float) row / ROWS);
-                Vector3f bottom = this.onSail(set, (place + 0.5F) / COLUMNS, (float) (row + 1) / ROWS);
+                Vector3f left = onSail(sail, set, (float) place / COLUMNS, (row + 0.5F) / ROWS);
+                Vector3f right = onSail(sail, set, (float) (place + 1) / COLUMNS, (row + 0.5F) / ROWS);
+                Vector3f top = onSail(sail, set, (place + 0.5F) / COLUMNS, (float) row / ROWS);
+                Vector3f bottom = onSail(sail, set, (place + 0.5F) / COLUMNS, (float) (row + 1) / ROWS);
                 tile.visible = left != null && right != null && top != null && bottom != null;
                 // the framework walks invisible parts as well, so they are shrunk away
                 tile.xScale = 0.0F;
@@ -98,9 +99,9 @@ public class ClothSailBannerModel extends SailBannerModel {
         }
     }
 
-    private Vector3f onSail(float set, float across, float down) {
-        Vector2f place = this.sail.bannerPoint(set, across, down);
-        return place == null ? null : this.sail.point(set, place.x, place.y);
+    private static Vector3f onSail(ClothSail sail, float set, float across, float down) {
+        Vector2f place = sail.bannerPoint(set, across, down);
+        return place == null ? null : sail.point(set, place.x, place.y);
     }
 
     /** The tiles face outwards on both sides, which is against the reading direction of the strips. */
