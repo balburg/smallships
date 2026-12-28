@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.client.model.XebecModel;
-import com.talhanation.smallships.client.model.build.ShipFrame;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import com.talhanation.smallships.world.entity.ship.XebecEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

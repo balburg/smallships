@@ -1,11 +1,11 @@
 package com.talhanation.smallships.client.model;
 
 import com.talhanation.smallships.SmallShipsMod;
-import com.talhanation.smallships.client.model.build.HullBuilder;
-import com.talhanation.smallships.client.model.build.HullBuilder.Edge;
-import com.talhanation.smallships.client.model.build.HullBuilder.Section;
-import com.talhanation.smallships.client.model.build.HullMaterial;
-import com.talhanation.smallships.client.model.build.ShipFrame;
+import com.talhanation.smallships.client.model.hull.HullBuilder;
+import com.talhanation.smallships.client.model.hull.HullBuilder.Edge;
+import com.talhanation.smallships.client.model.hull.HullBuilder.Section;
+import com.talhanation.smallships.client.model.hull.HullMaterial;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import com.talhanation.smallships.world.entity.ship.Ship;
 import com.talhanation.smallships.world.entity.ship.WarGalleyEntity;
 import com.talhanation.smallships.world.entity.ship.abilities.Paddleable;

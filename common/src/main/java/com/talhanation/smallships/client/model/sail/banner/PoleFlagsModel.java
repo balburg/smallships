@@ -1,6 +1,6 @@
 package com.talhanation.smallships.client.model.sail.banner;
 
-import com.talhanation.smallships.client.model.build.ShipFrame;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
