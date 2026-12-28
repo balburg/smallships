@@ -3,6 +3,7 @@ package com.talhanation.smallships.client.model;
 import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.client.model.hull.HullBuilder;
 import com.talhanation.smallships.client.model.hull.HullBuilder.Edge;
+import com.talhanation.smallships.client.model.hull.HullBuilder.GunPort;
 import com.talhanation.smallships.client.model.hull.HullMaterial;
 import com.talhanation.smallships.client.model.hull.ShipFrame;
 import com.talhanation.smallships.world.entity.ship.HulkEntity;
@@ -79,6 +80,8 @@ public class HulkModel extends ShipModel<HulkEntity> {
                 new Frame(0.0F, 2.6F, 2.6F, 2.05F, -0.55F), new Frame(1.8F, 2.5F, 2.55F, 2.1F, -0.4F),
                 new Frame(3.6F, 2.15F, 2.35F, 2.4F, 0.0F), new Frame(5.0F, 1.35F, 1.8F, 2.85F, 0.65F),
                 new Frame(6.2F, 0.4F, 0.85F, 3.4F, 1.7F)};
+        // one for each cannon of the entity, between the two upper wales
+        GunPort[] ports = {new GunPort(-1.755F, 1.42F, 1.9F), new GunPort(-0.155F, 1.36F, 1.87F)};
         for (int i = 0; i < frames.length - 1; i++) {
             Frame a = frames[i];
             Frame b = frames[i + 1];
@@ -87,7 +90,7 @@ public class HulkModel extends ShipModel<HulkEntity> {
                 float share = (strake + 0.5F) / STRAKES;
                 // every second plank stands proud of its neighbours
                 float lap = 0.05F * (strake % 2);
-                hull.beams(HullMaterial.PLANK, a.x(), a.y(share), a.half(share) + lap, b.x(), b.y(share), b.half(share) + lap, 0.15F, height);
+                hull.siding(HullMaterial.PLANK, a.x(), a.y(share), a.half(share) + lap, b.x(), b.y(share), b.half(share) + lap, 0.15F, height, ports);
             }
             for (int wale = 1; wale <= 3; wale++) {
                 float share = wale / 3.0F;
@@ -100,6 +103,8 @@ public class HulkModel extends ShipModel<HulkEntity> {
                 hull.beam(HullMaterial.DARK, a.x(), a.keel() - 0.02F, z, b.x(), b.keel() - 0.02F, z, half * 2.0F / 3.0F + 0.02F, 0.16F);
             }
         }
+
+        for (GunPort port : ports) hull.portFrame(port, 2.57F, 2.6F, 2.1F);
 
         Edge[] deck = {new Edge(-5.0F, 1.88F), new Edge(-3.6F, 2.33F), new Edge(-1.8F, 2.52F), new Edge(0.0F, 2.6F), new Edge(1.8F, 2.52F), new Edge(3.6F, 2.25F), new Edge(5.0F, 1.58F)};
         hull.deck(HullMaterial.DECK, deck, 1.15F, 0.08F);

@@ -3,6 +3,7 @@ package com.talhanation.smallships.client.model;
 import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.client.model.hull.HullBuilder;
 import com.talhanation.smallships.client.model.hull.HullBuilder.Edge;
+import com.talhanation.smallships.client.model.hull.HullBuilder.GunPort;
 import com.talhanation.smallships.client.model.hull.HullBuilder.Section;
 import com.talhanation.smallships.client.model.hull.HullMaterial;
 import com.talhanation.smallships.client.model.hull.ShipFrame;
@@ -66,7 +67,9 @@ public class CarrackModel extends ShipModel<CarrackEntity> {
                 new Section(0.0F, 2.35F, 2.2F, 1.8F), new Section(1.6F, 2.3F, 2.15F, 1.85F),
                 new Section(3.2F, 1.95F, 1.95F, 2.0F), new Section(4.5F, 1.3F, 1.55F, 2.25F),
                 new Section(5.6F, 0.55F, 0.95F, 2.6F), new Section(6.3F, 0.12F, 0.3F, 2.9F)};
-        hull.strakes(sections, -0.55F, 0.36F, 0.58F, 0.98F);
+        // one for each cannon of the entity, the rail runs just above them
+        GunPort[] ports = {new GunPort(-1.25F, 1.28F, 1.7F), new GunPort(0.0F, 1.28F, 1.7F), new GunPort(1.25F, 1.28F, 1.7F), new GunPort(2.5F, 1.28F, 1.7F)};
+        hull.strakes(sections, -0.55F, ports, 0.36F, 0.58F, 1.04F);
 
         Edge[] bottom = new Edge[sections.length];
         Edge[] deck = new Edge[sections.length];
@@ -85,8 +88,8 @@ public class CarrackModel extends ShipModel<CarrackEntity> {
             hull.box(HullMaterial.PLANK, -5.7F, -0.55F + row * 0.73F, -half, -5.52F, -0.55F + (row + 1) * 0.73F, half);
         }
 
-        // skids on the belly, the mark of the type
-        for (float x : new float[]{-3.9F, -2.4F, -0.8F, 0.8F, 2.4F}) {
+        // skids on the belly, the mark of the type, clear of the gun ports
+        for (float x : new float[]{-3.9F, -2.4F, -0.62F, 0.62F, 1.87F}) {
             float low = 2.42F * (1.0F - x * x / 56.25F * 0.8F);
             float high = 2.34F * (1.0F - x * x / 64.0F * 0.75F);
             hull.beams(HullMaterial.DARK, x, 0.1F, low, x, 1.8F, high, 0.16F, 0.16F);
