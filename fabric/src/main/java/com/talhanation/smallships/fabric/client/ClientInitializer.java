@@ -66,6 +66,8 @@ public class ClientInitializer implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntityTypes.DRAKKAR, DrakkarRenderer::new);
         EntityRendererRegistry.register(ModEntityTypes.GALLEON, GalleonRenderer::new);
         EntityRendererRegistry.register(ModEntityTypes.CARAVEL, CaravelRenderer::new);
+        EntityRendererRegistry.register(ModEntityTypes.CARRACK, CarrackRenderer::new);
+        EntityRendererRegistry.register(ModEntityTypes.WAR_GALLEY, WarGalleyRenderer::new);
 
     }
 
@@ -84,6 +86,8 @@ public class ClientInitializer implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(DrakkarModel.LAYER_LOCATION, DrakkarModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(GalleonModel.LAYER_LOCATION, GalleonModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(CaravelModel.LAYER_LOCATION, CaravelModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(CarrackModel.LAYER_LOCATION, CarrackModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(WarGalleyModel.LAYER_LOCATION, WarGalleyModel::createBodyLayer);
 
     }
 

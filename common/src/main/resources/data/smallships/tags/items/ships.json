@@ -3,6 +3,8 @@
     "#smallships:cogs",
     "#smallships:briggs",
     "#smallships:galleys",
-    "#smallships:drakkars"
+    "#smallships:drakkars",
+    "#smallships:carracks",
+    "#smallships:war_galleys"
   ]
 }

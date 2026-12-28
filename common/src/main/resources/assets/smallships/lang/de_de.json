@@ -121,5 +121,13 @@
   "gui.smallships.dockyard.repair": "Schiff reparieren",
   "gui.smallships.dockyard.repair_cost": "Kosten:",
   "commands.smallships.wind.set_strength": "Windstärke auf %s gesetzt",
-  "commands.smallships.wind.info": "Wind: Richtung %s° (Norden = 0°, im Uhrzeigersinn), Stärke %s"
+  "commands.smallships.wind.info": "Wind: Richtung %s° (Norden = 0°, im Uhrzeigersinn), Stärke %s",
+  "entity.smallships.carrack": "Karacke",
+  "item.smallships.acacia_carrack": "Akazien-Karacke",
+  "item.smallships.birch_carrack": "Birken-Karacke",
+  "item.smallships.jungle_carrack": "Dschungel-Karacke",
+  "item.smallships.spruce_carrack": "Fichten-Karacke",
+  "item.smallships.oak_carrack": "Eichen-Karacke",
+  "item.smallships.dark_oak_carrack": "Schwarzeichen-Karacke",
+  "item.smallships.mangrove_carrack": "Mangroven-Karacke"
 }

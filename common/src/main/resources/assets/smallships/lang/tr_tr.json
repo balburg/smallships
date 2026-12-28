@@ -111,5 +111,13 @@
   "gui.smallships.dockyard.cannon_slot": "Cannon Slot %s (%s)",
   "gui.smallships.dockyard.starboard": "Starboard",
   "gui.smallships.dockyard.port": "Port",
-  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)"
+  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)",
+  "entity.smallships.carrack": "Karaka",
+  "item.smallships.acacia_carrack": "Akasya Karakası",
+  "item.smallships.birch_carrack": "Huş Karakası",
+  "item.smallships.jungle_carrack": "Orman Karakası",
+  "item.smallships.spruce_carrack": "Ladin Karakası",
+  "item.smallships.oak_carrack": "Meşe Karakası",
+  "item.smallships.dark_oak_carrack": "Koyu Meşe Karakası",
+  "item.smallships.mangrove_carrack": "Mangrov Karakası"
 }

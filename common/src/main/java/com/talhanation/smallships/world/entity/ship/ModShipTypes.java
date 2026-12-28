@@ -151,6 +151,31 @@ public class ModShipTypes {
             .ingredient(Items.IRON_INGOT, 12)
             .build());
 
+    /**
+     * Carrack - the ocean trader. 550 hull, three sails.
+     * Carvel planked over heavy frames with bolted wales and skids, so the iron
+     * is counted in ingots at the rate of the brigg.
+     */
+    public static final ShipType CARRACK = ShipRegistry.register(ShipType.builder(id(CarrackEntity.ID), CarrackEntity::summon)
+            .buildTime(225 * 20)
+            .ingredient(ItemTags.PLANKS, 264)
+            .ingredient(Items.WHITE_WOOL, 72)
+            .ingredient(Items.STRING, 36)
+            .ingredient(Items.IRON_INGOT, 9)
+            .build());
+
+    /**
+     * War galley - the line of battle at Lepanto. 320 hull, two lateen sails.
+     * The same light joinery as the galley, three quarters of the nugget rate.
+     */
+    public static final ShipType WAR_GALLEY = ShipRegistry.register(ShipType.builder(id(WarGalleyEntity.ID), WarGalleyEntity::summon)
+            .buildTime(156 * 20)
+            .ingredient(ItemTags.PLANKS, 154)
+            .ingredient(Items.WHITE_WOOL, 48)
+            .ingredient(Items.STRING, 24)
+            .ingredient(Items.IRON_NUGGET, 29)
+            .build());
+
 
     /**
      * Loads this class and with it registers the built-in ship types. Must be

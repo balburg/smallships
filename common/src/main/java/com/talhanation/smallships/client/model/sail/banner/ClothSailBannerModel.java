@@ -1,0 +1,121 @@
+package com.talhanation.smallships.client.model.sail.banner;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.talhanation.smallships.client.model.build.ShipFrame;
+import com.talhanation.smallships.client.model.sail.ClothSail;
+import com.talhanation.smallships.client.model.sail.ClothSailModel;
+import com.talhanation.smallships.world.entity.ship.Ship;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.joml.Vector2f;
+import org.joml.Vector3f;
+
+import java.util.List;
+
+/**
+ * Banner on a {@link ClothSail}, one surface for either side of the cloth.
+ *
+ * The strips are not modeled into place like those of the other sail banners.
+ * They are small tiles that are laid onto the surface of the sail before every
+ * draw, so the banner follows the belly and the reefing of the sail by itself.
+ */
+public class ClothSailBannerModel extends SailBannerModel {
+    private static final int COLUMNS = 4;
+    private static final int ROWS = 8;
+    private static final float TILE = BANNER_WIDTH / COLUMNS;
+    /** clear of the canvas: its thickness, and the arc a curved sail makes over a flat tile */
+    private static final float LIFT = 0.11F;
+
+    /** the tiles overlap a little, or the sky shines through the joints on a curved sail */
+    private static final float OVERLAP = 1.03F;
+
+    private final ClothSail sail;
+    private boolean onCloth;
+
+    public ClothSailBannerModel(ClothSail sail) {
+        super(createBodyLayer());
+        this.sail = sail;
+    }
+
+    private static LayerDefinition createBodyLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        for (String side : new String[]{"side_0", "side_1"}) {
+            PartDefinition surface = mesh.getRoot().addOrReplaceChild(side, CubeListBuilder.create(), PartPose.ZERO);
+            for (int i = 0; i < ROWS * COLUMNS; i++) {
+                surface.addOrReplaceChild("segment_" + i,
+                        CubeListBuilder.create().texOffs(0, 0).addBox(-TILE / 2.0F, -TILE / 2.0F, 0.0F, TILE, TILE, 0.0F), PartPose.ZERO);
+            }
+        }
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    @Override
+    public void render(@NotNull Ship ship, @NotNull ItemStack bannerStack, @NotNull PoseStack poseStack, @NotNull MultiBufferSource bufferSource, int packedLight) {
+        float set = ClothSailModel.getSet(ship);
+        this.onCloth = set > 0.0F;
+        if (!this.onCloth) return;
+        this.lay(set, 0, 1.0F);
+        this.lay(set, 1, -1.0F);
+        super.render(ship, bannerStack, poseStack, bufferSource, packedLight);
+    }
+
+    private void lay(float set, int group, float side) {
+        List<ModelPart> tiles = this.getSegmentParts(group);
+        for (int row = 0; row < ROWS; row++) {
+            for (int column = 0; column < COLUMNS; column++) {
+                ModelPart tile = tiles.get(row * COLUMNS + column);
+                // the far side is seen from behind the cloth, so it runs the other way
+                int place = side > 0.0F ? column : COLUMNS - 1 - column;
+                Vector3f left = this.onSail(set, (float) place / COLUMNS, (row + 0.5F) / ROWS);
+                Vector3f right = this.onSail(set, (float) (place + 1) / COLUMNS, (row + 0.5F) / ROWS);
+                Vector3f top = this.onSail(set, (place + 0.5F) / COLUMNS, (float) row / ROWS);
+                Vector3f bottom = this.onSail(set, (place + 0.5F) / COLUMNS, (float) (row + 1) / ROWS);
+                tile.visible = left != null && right != null && top != null && bottom != null;
+                // the framework walks invisible parts as well, so they are shrunk away
+                tile.xScale = 0.0F;
+                tile.yScale = 0.0F;
+                if (!tile.visible) continue;
+
+                Vector3f across = ShipFrame.toModel(right).sub(ShipFrame.toModel(left)).mul(side);
+                Vector3f down = ShipFrame.toModel(bottom).sub(ShipFrame.toModel(top));
+                tile.xScale = across.length() / TILE * OVERLAP;
+                tile.yScale = down.length() / TILE * OVERLAP;
+                down.normalize();
+                Vector3f out = new Vector3f(across.normalize()).cross(down).normalize();
+                Vector3f angles = ShipFrame.angles(new Vector3f(down).cross(out), down, out);
+                Vector3f center = ShipFrame.toModel(top).add(ShipFrame.toModel(bottom)).mul(0.5F)
+                        .add(out.mul(LIFT * ShipFrame.UNITS));
+                tile.setPos(center.x, center.y, center.z);
+                tile.setRotation(angles.x, angles.y, angles.z);
+            }
+        }
+    }
+
+    private Vector3f onSail(float set, float across, float down) {
+        Vector2f place = this.sail.bannerPoint(set, across, down);
+        return place == null ? null : this.sail.point(set, place.x, place.y);
+    }
+
+    /** The tiles face outwards on both sides, which is against the reading direction of the strips. */
+    @Override
+    protected boolean isGroupMirrored(int groupIndex) {
+        return true;
+    }
+
+    @Override
+    protected boolean isGroupVisible(@NotNull Ship ship, int groupIndex) {
+        return this.onCloth;
+    }
+
+    @Override
+    protected boolean isSegmentVisible(@NotNull Ship ship, int groupIndex, int segmentIndex) {
+        return this.getSegmentParts(groupIndex).get(segmentIndex).visible;
+    }
+}

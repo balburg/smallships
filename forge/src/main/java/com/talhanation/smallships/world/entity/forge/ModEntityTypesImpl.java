@@ -128,5 +128,21 @@ public class ModEntityTypesImpl {
                         .setUpdateInterval(10)
                         .setShouldReceiveVelocityUpdates(true)
                         .build(CaravelEntity.ID)));
+
+        entries.put(CarrackEntity.class, ENTITY_TYPES.register(CarrackEntity.ID,
+                () -> EntityType.Builder.of(CarrackEntity::new, MobCategory.MISC)
+                        .sized(3.5F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(CarrackEntity.ID)));
+
+        entries.put(WarGalleyEntity.class, ENTITY_TYPES.register(WarGalleyEntity.ID,
+                () -> EntityType.Builder.of(WarGalleyEntity::new, MobCategory.MISC)
+                        .sized(3.5F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(WarGalleyEntity.ID)));
     }
 }

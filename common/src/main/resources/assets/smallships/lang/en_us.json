@@ -227,5 +227,17 @@
   "gui.smallships.dockyard.about.smallships.drakkar": "The drakkar has a square sail like the cog, but also uses oars. It is slightly more reliant on tailwinds because it uses oars to overcome headwinds.",
   "gui.smallships.dockyard.about.smallships.galleon": "The galleon has the sharpest profile. It is practically a sitting duck against the wind. With a tailwind, it becomes an unstoppable force. This vulnerability balances its high health and firepower, ensuring that wind direction decides the battle rather than raw stats",
   "gui.smallships.dockyard.about.smallships.caravel": "The caravel has a headwind bonus, which is its entire purpose. This is historically accurate, as lateen sails allowed ships to sail into the wind. The tailwind penalty is the trade-off, meaning any square-rigged vessel will easily overtake it downwind",
-  "gui.smallships.dockyard.about.smallships.dhow": "The dhow has the most extreme crosswind profile, as monsoon sailing was crosswind sailing. This makes it temporarily the fastest object on the water. With low health, it is completely harmless but possesses exactly the escape capability it needs."
+  "gui.smallships.dockyard.about.smallships.dhow": "The dhow has the most extreme crosswind profile, as monsoon sailing was crosswind sailing. This makes it temporarily the fastest object on the water. With low health, it is completely harmless but possesses exactly the escape capability it needs.",
+  "entity.smallships.carrack": "Carrack",
+  "item.smallships.acacia_carrack": "Acacia Carrack",
+  "item.smallships.birch_carrack": "Birch Carrack",
+  "item.smallships.jungle_carrack": "Jungle Carrack",
+  "item.smallships.spruce_carrack": "Spruce Carrack",
+  "item.smallships.oak_carrack": "Oak Carrack",
+  "item.smallships.dark_oak_carrack": "Dark Oak Carrack",
+  "item.smallships.mangrove_carrack": "Mangrove Carrack",
+  "item.smallships.cherry_carrack": "Cherry Carrack",
+  "item.smallships.bamboo_carrack": "Bamboo Carrack",
+  "gui.smallships.dockyard.about.smallships.carrack": "The carrack is the ship of the long voyages: high castles, a round belly and a great hold. Its square sails want the wind astern, and the lateen on the mizzen makes it handier across the wind than the galleon. Slower to turn than a cog, but it carries more and stands more.",
+  "gui.smallships.dockyard.about.smallships.war_galley": "The war galley has eighteen oars, two lateen sails and a spur made for ramming. The oars carry it through calm and headwind. It is fast and long, but its light hull does not stand a broadside for long, and its four guns sit at the bow."
 }

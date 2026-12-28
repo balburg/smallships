@@ -21,6 +21,8 @@ public class ModEntityTypes {
     public static final EntityType<DrakkarEntity> DRAKKAR = getEntityType(DrakkarEntity.class);
     public static final EntityType<GalleonEntity> GALLEON = getEntityType(GalleonEntity.class);
     public static final EntityType<CaravelEntity> CARAVEL = getEntityType(CaravelEntity.class);
+    public static final EntityType<CarrackEntity> CARRACK = getEntityType(CarrackEntity.class);
+    public static final EntityType<WarGalleyEntity> WAR_GALLEY = getEntityType(WarGalleyEntity.class);
     public static final EntityType<GroundCannonEntity> GROUND_CANNON = getEntityType(GroundCannonEntity.class);
     public static final EntityType<ShipPartEntity> SHIP_PART = getEntityType(ShipPartEntity.class);
 

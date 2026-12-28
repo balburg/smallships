@@ -111,5 +111,13 @@
   "gui.smallships.dockyard.cannon_slot": "Cannon Slot %s (%s)",
   "gui.smallships.dockyard.starboard": "Starboard",
   "gui.smallships.dockyard.port": "Port",
-  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)"
+  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)",
+  "entity.smallships.carrack": "Caraque",
+  "item.smallships.acacia_carrack": "Caraque d'acajou",
+  "item.smallships.birch_carrack": "Caraque de bouleau",
+  "item.smallships.jungle_carrack": "Caraque de la jungle",
+  "item.smallships.spruce_carrack": "Caraque d'épicéa",
+  "item.smallships.oak_carrack": "Caraque de chêne",
+  "item.smallships.dark_oak_carrack": "Caraque de chêne noir",
+  "item.smallships.mangrove_carrack": "Caraque de mangrove"
 }

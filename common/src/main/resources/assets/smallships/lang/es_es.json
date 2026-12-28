@@ -130,5 +130,17 @@
   "gui.smallships.dockyard.cannon_slot": "Cannon Slot %s (%s)",
   "gui.smallships.dockyard.starboard": "Starboard",
   "gui.smallships.dockyard.port": "Port",
-  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)"
+  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)",
+  "entity.smallships.carrack": "Carraca",
+  "item.smallships.acacia_carrack": "Carraca de acacia",
+  "item.smallships.birch_carrack": "Carraca de abedul",
+  "item.smallships.jungle_carrack": "Carraca de jungla",
+  "item.smallships.spruce_carrack": "Carraca de abeto",
+  "item.smallships.oak_carrack": "Carraca de roble",
+  "item.smallships.dark_oak_carrack": "Carraca de roble oscuro",
+  "item.smallships.mangrove_carrack": "Carraca de mangle",
+  "item.smallships.cherry_carrack": "Carraca de cerezo",
+  "item.smallships.bamboo_carrack": "Carraca de bambú",
+  "gui.smallships.dockyard.about.smallships.carrack": "La carraca es el barco de los viajes largos: castillos altos, vientre redondo y una gran bodega. Sus velas cuadras piden viento de popa, y la latina de mesana la hace más manejable de través que el galeón. Gira más despacio que una coca, pero carga y aguanta más.",
+  "gui.smallships.dockyard.about.smallships.war_galley": "La galera de guerra tiene dieciocho remos, dos velas latinas y un espolón hecho para embestir. Los remos la llevan con calma y con viento en contra. Es rápida y larga, pero su casco ligero no aguanta mucho una andanada, y sus cuatro cañones van a proa."
 }

@@ -125,5 +125,15 @@
   "gui.smallships.dockyard.cannon_slot": "Cannon Slot %s (%s)",
   "gui.smallships.dockyard.starboard": "Starboard",
   "gui.smallships.dockyard.port": "Port",
-  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)"
+  "gui.smallships.dockyard.click_mount": "Click to mount (costs 1 cannon)",
+  "entity.smallships.carrack": "Каракка",
+  "item.smallships.acacia_carrack": "Акациевая каракка",
+  "item.smallships.birch_carrack": "Берёзовая каракка",
+  "item.smallships.jungle_carrack": "Тропическая каракка",
+  "item.smallships.spruce_carrack": "Еловая каракка",
+  "item.smallships.oak_carrack": "Дубовая каракка",
+  "item.smallships.dark_oak_carrack": "Каракка из тёмного дуба",
+  "item.smallships.mangrove_carrack": "Мангровая каракка",
+  "item.smallships.cherry_carrack": "Вишнёвая каракка",
+  "item.smallships.bamboo_carrack": "Бамбуковая каракка"
 }

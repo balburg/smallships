@@ -107,5 +107,17 @@ public class ModEntityTypesImpl {
                 .clientTrackingRange(20)
                 .updateInterval(10)
                 .build(CaravelEntity.ID)));
+
+        entries.put(CarrackEntity.class, register(CarrackEntity.ID, EntityType.Builder.of(CarrackEntity::new, MobCategory.MISC)
+                .sized(3.5F, 1.25F)
+                .clientTrackingRange(20)
+                .updateInterval(10)
+                .build(CarrackEntity.ID)));
+
+        entries.put(WarGalleyEntity.class, register(WarGalleyEntity.ID, EntityType.Builder.of(WarGalleyEntity::new, MobCategory.MISC)
+                .sized(3.5F, 1.25F)
+                .clientTrackingRange(20)
+                .updateInterval(10)
+                .build(WarGalleyEntity.ID)));
     }
 }
