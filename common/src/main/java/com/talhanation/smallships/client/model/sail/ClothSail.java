@@ -2,7 +2,7 @@ package com.talhanation.smallships.client.model.sail;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.talhanation.smallships.client.model.build.ShipFrame;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
 import org.joml.Vector3f;

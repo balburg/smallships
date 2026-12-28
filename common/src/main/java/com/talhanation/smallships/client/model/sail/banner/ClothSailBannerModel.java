@@ -1,7 +1,7 @@
 package com.talhanation.smallships.client.model.sail.banner;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.talhanation.smallships.client.model.build.ShipFrame;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import com.talhanation.smallships.client.model.sail.ClothSail;
 import com.talhanation.smallships.client.model.sail.ClothSailModel;
 import com.talhanation.smallships.world.entity.ship.Ship;
