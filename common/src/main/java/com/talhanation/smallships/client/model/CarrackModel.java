@@ -211,7 +211,7 @@ public class CarrackModel extends ShipModel<CarrackEntity> {
         chest(upper, -3.9F, 3.0F, -0.25F);
     }
 
-    private static void chest(HullBuilder group, float x, float y, float z) {
+    static void chest(HullBuilder group, float x, float y, float z) {
         group.box(HullMaterial.MAST, x, y, z, x + 0.5F, y + 0.45F, z + 0.8F);
         group.box(HullMaterial.DARK, x - 0.04F, y + 0.42F, z - 0.03F, x + 0.54F, y + 0.6F, z + 0.83F);
         group.box(HullMaterial.GOLD, x + 0.52F, y + 0.3F, z + 0.33F, x + 0.58F, y + 0.5F, z + 0.47F);

@@ -75,6 +75,9 @@ public class ModItemsImpl {
             register(name + "_" + CaravelEntity.ID,  () -> new CaravelItem(type, new Item.Properties().stacksTo(1)));
             register(name + "_" + CarrackEntity.ID,  () -> new CarrackItem(type, new Item.Properties().stacksTo(1)));
             register(name + "_" + WarGalleyEntity.ID,  () -> new WarGalleyItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + XebecEntity.ID,  () -> new XebecItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + HulkEntity.ID,  () -> new HulkItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + RowboatEntity.ID,  () -> new RowboatItem(type, new Item.Properties().stacksTo(1)));
         }
     }
 

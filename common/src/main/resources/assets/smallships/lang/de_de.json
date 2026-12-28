@@ -129,5 +129,21 @@
   "item.smallships.spruce_carrack": "Fichten-Karacke",
   "item.smallships.oak_carrack": "Eichen-Karacke",
   "item.smallships.dark_oak_carrack": "Schwarzeichen-Karacke",
-  "item.smallships.mangrove_carrack": "Mangroven-Karacke"
+  "item.smallships.mangrove_carrack": "Mangroven-Karacke",
+  "entity.smallships.xebec": "Schebecke",
+  "item.smallships.acacia_xebec": "Akazien-Schebecke",
+  "item.smallships.birch_xebec": "Birken-Schebecke",
+  "item.smallships.jungle_xebec": "Dschungel-Schebecke",
+  "item.smallships.spruce_xebec": "Fichten-Schebecke",
+  "item.smallships.oak_xebec": "Eichen-Schebecke",
+  "item.smallships.dark_oak_xebec": "Schwarzeichen-Schebecke",
+  "item.smallships.mangrove_xebec": "Mangroven-Schebecke",
+  "entity.smallships.hulk": "Hulk",
+  "item.smallships.acacia_hulk": "Akazien-Hulk",
+  "item.smallships.birch_hulk": "Birken-Hulk",
+  "item.smallships.jungle_hulk": "Dschungel-Hulk",
+  "item.smallships.spruce_hulk": "Fichten-Hulk",
+  "item.smallships.oak_hulk": "Eichen-Hulk",
+  "item.smallships.dark_oak_hulk": "Schwarzeichen-Hulk",
+  "item.smallships.mangrove_hulk": "Mangroven-Hulk"
 }

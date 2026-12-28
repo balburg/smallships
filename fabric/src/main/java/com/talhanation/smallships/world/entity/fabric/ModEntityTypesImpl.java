@@ -119,5 +119,23 @@ public class ModEntityTypesImpl {
                 .clientTrackingRange(20)
                 .updateInterval(10)
                 .build(WarGalleyEntity.ID)));
+
+        entries.put(XebecEntity.class, register(XebecEntity.ID, EntityType.Builder.of(XebecEntity::new, MobCategory.MISC)
+                .sized(3.5F, 1.25F)
+                .clientTrackingRange(20)
+                .updateInterval(10)
+                .build(XebecEntity.ID)));
+
+        entries.put(HulkEntity.class, register(HulkEntity.ID, EntityType.Builder.of(HulkEntity::new, MobCategory.MISC)
+                .sized(3.5F, 1.25F)
+                .clientTrackingRange(20)
+                .updateInterval(10)
+                .build(HulkEntity.ID)));
+
+        entries.put(RowboatEntity.class, register(RowboatEntity.ID, EntityType.Builder.of(RowboatEntity::new, MobCategory.MISC)
+                .sized(1.8F, 1.25F)
+                .clientTrackingRange(20)
+                .updateInterval(10)
+                .build(RowboatEntity.ID)));
     }
 }

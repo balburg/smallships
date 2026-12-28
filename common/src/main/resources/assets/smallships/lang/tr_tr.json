@@ -119,5 +119,21 @@
   "item.smallships.spruce_carrack": "Ladin Karakası",
   "item.smallships.oak_carrack": "Meşe Karakası",
   "item.smallships.dark_oak_carrack": "Koyu Meşe Karakası",
-  "item.smallships.mangrove_carrack": "Mangrov Karakası"
+  "item.smallships.mangrove_carrack": "Mangrov Karakası",
+  "entity.smallships.xebec": "Şebek",
+  "item.smallships.acacia_xebec": "Akasya Şebeği",
+  "item.smallships.birch_xebec": "Huş Şebeği",
+  "item.smallships.jungle_xebec": "Orman Şebeği",
+  "item.smallships.spruce_xebec": "Ladin Şebeği",
+  "item.smallships.oak_xebec": "Meşe Şebeği",
+  "item.smallships.dark_oak_xebec": "Koyu Meşe Şebeği",
+  "item.smallships.mangrove_xebec": "Mangrov Şebeği",
+  "entity.smallships.hulk": "Holk",
+  "item.smallships.acacia_hulk": "Akasya Holku",
+  "item.smallships.birch_hulk": "Huş Holku",
+  "item.smallships.jungle_hulk": "Orman Holku",
+  "item.smallships.spruce_hulk": "Ladin Holku",
+  "item.smallships.oak_hulk": "Meşe Holku",
+  "item.smallships.dark_oak_hulk": "Koyu Meşe Holku",
+  "item.smallships.mangrove_hulk": "Mangrov Holku"
 }

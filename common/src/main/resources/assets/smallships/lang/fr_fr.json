@@ -119,5 +119,21 @@
   "item.smallships.spruce_carrack": "Caraque d'épicéa",
   "item.smallships.oak_carrack": "Caraque de chêne",
   "item.smallships.dark_oak_carrack": "Caraque de chêne noir",
-  "item.smallships.mangrove_carrack": "Caraque de mangrove"
+  "item.smallships.mangrove_carrack": "Caraque de mangrove",
+  "entity.smallships.xebec": "Chébec",
+  "item.smallships.acacia_xebec": "Chébec d'acajou",
+  "item.smallships.birch_xebec": "Chébec de bouleau",
+  "item.smallships.jungle_xebec": "Chébec de la jungle",
+  "item.smallships.spruce_xebec": "Chébec d'épicéa",
+  "item.smallships.oak_xebec": "Chébec de chêne",
+  "item.smallships.dark_oak_xebec": "Chébec de chêne noir",
+  "item.smallships.mangrove_xebec": "Chébec de mangrove",
+  "entity.smallships.hulk": "Hourque",
+  "item.smallships.acacia_hulk": "Hourque d'acajou",
+  "item.smallships.birch_hulk": "Hourque de bouleau",
+  "item.smallships.jungle_hulk": "Hourque de la jungle",
+  "item.smallships.spruce_hulk": "Hourque d'épicéa",
+  "item.smallships.oak_hulk": "Hourque de chêne",
+  "item.smallships.dark_oak_hulk": "Hourque de chêne noir",
+  "item.smallships.mangrove_hulk": "Hourque de mangrove"
 }

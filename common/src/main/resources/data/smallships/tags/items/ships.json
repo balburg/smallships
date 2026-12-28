@@ -5,6 +5,9 @@
     "#smallships:galleys",
     "#smallships:drakkars",
     "#smallships:carracks",
-    "#smallships:war_galleys"
+    "#smallships:war_galleys",
+    "#smallships:xebecs",
+    "#smallships:hulks",
+    "#smallships:rowboats"
   ]
 }

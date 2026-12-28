@@ -240,7 +240,7 @@ public class WarGalleyModel extends ShipModel<WarGalleyEntity> {
      *
      * @param side 1 to starboard, -1 to port
      */
-    private static void row(ModelPart[] oars, float rowingTime, float side) {
+    static void row(ModelPart[] oars, float rowingTime, float side) {
         float lift = 0.16F * (1.0F - Mth.cos(rowingTime));
         float sweep = 0.30F * Mth.sin(rowingTime);
         for (ModelPart oar : oars) {

@@ -176,6 +176,40 @@ public class ModShipTypes {
             .ingredient(Items.IRON_NUGGET, 29)
             .build());
 
+    /**
+     * Xebec - the corsair of the Barbary coast. 280 hull, three lateen sails.
+     * Light joinery like the galleys, but a third sail to sew.
+     */
+    public static final ShipType XEBEC = ShipRegistry.register(ShipType.builder(id(XebecEntity.ID), XebecEntity::summon)
+            .buildTime(140 * 20)
+            .ingredient(ItemTags.PLANKS, 134)
+            .ingredient(Items.WHITE_WOOL, 72)
+            .ingredient(Items.STRING, 36)
+            .ingredient(Items.IRON_NUGGET, 26)
+            .build());
+
+    /**
+     * Hulk - the cargo carrier of the Hanse. 450 hull, two sails.
+     * Clinker planks riveted to each other, at the ingot rate of the brigg.
+     */
+    public static final ShipType HULK = ShipRegistry.register(ShipType.builder(id(HulkEntity.ID), HulkEntity::summon)
+            .buildTime(190 * 20)
+            .ingredient(ItemTags.PLANKS, 216)
+            .ingredient(Items.WHITE_WOOL, 48)
+            .ingredient(Items.STRING, 24)
+            .ingredient(Items.IRON_INGOT, 7)
+            .build());
+
+    /**
+     * Rowing boat - for harbours and for going ashore. 60 hull, no sail.
+     */
+    public static final ShipType ROWBOAT = ShipRegistry.register(ShipType.builder(id(RowboatEntity.ID), RowboatEntity::summon)
+            .buildTime(30 * 20)
+            .ingredient(ItemTags.PLANKS, 29)
+            .ingredient(Items.STRING, 4)
+            .ingredient(Items.IRON_NUGGET, 4)
+            .build());
+
 
     /**
      * Loads this class and with it registers the built-in ship types. Must be

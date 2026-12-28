@@ -68,6 +68,9 @@ public class ClientInitializer implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntityTypes.CARAVEL, CaravelRenderer::new);
         EntityRendererRegistry.register(ModEntityTypes.CARRACK, CarrackRenderer::new);
         EntityRendererRegistry.register(ModEntityTypes.WAR_GALLEY, WarGalleyRenderer::new);
+        EntityRendererRegistry.register(ModEntityTypes.XEBEC, XebecRenderer::new);
+        EntityRendererRegistry.register(ModEntityTypes.HULK, HulkRenderer::new);
+        EntityRendererRegistry.register(ModEntityTypes.ROWBOAT, RowboatRenderer::new);
 
     }
 
@@ -88,6 +91,9 @@ public class ClientInitializer implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(CaravelModel.LAYER_LOCATION, CaravelModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(CarrackModel.LAYER_LOCATION, CarrackModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(WarGalleyModel.LAYER_LOCATION, WarGalleyModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(XebecModel.LAYER_LOCATION, XebecModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(HulkModel.LAYER_LOCATION, HulkModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(RowboatModel.LAYER_LOCATION, RowboatModel::createBodyLayer);
 
     }
 
