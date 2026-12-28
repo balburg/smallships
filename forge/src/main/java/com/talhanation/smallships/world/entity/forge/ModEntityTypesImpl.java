@@ -128,5 +128,45 @@ public class ModEntityTypesImpl {
                         .setUpdateInterval(10)
                         .setShouldReceiveVelocityUpdates(true)
                         .build(CaravelEntity.ID)));
+
+        entries.put(CarrackEntity.class, ENTITY_TYPES.register(CarrackEntity.ID,
+                () -> EntityType.Builder.of(CarrackEntity::new, MobCategory.MISC)
+                        .sized(3.5F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(CarrackEntity.ID)));
+
+        entries.put(WarGalleyEntity.class, ENTITY_TYPES.register(WarGalleyEntity.ID,
+                () -> EntityType.Builder.of(WarGalleyEntity::new, MobCategory.MISC)
+                        .sized(3.5F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(WarGalleyEntity.ID)));
+
+        entries.put(XebecEntity.class, ENTITY_TYPES.register(XebecEntity.ID,
+                () -> EntityType.Builder.of(XebecEntity::new, MobCategory.MISC)
+                        .sized(3.5F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(XebecEntity.ID)));
+
+        entries.put(HulkEntity.class, ENTITY_TYPES.register(HulkEntity.ID,
+                () -> EntityType.Builder.of(HulkEntity::new, MobCategory.MISC)
+                        .sized(3.5F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(HulkEntity.ID)));
+
+        entries.put(RowboatEntity.class, ENTITY_TYPES.register(RowboatEntity.ID,
+                () -> EntityType.Builder.of(RowboatEntity::new, MobCategory.MISC)
+                        .sized(1.8F, 1.25F)
+                        .clientTrackingRange(20)
+                        .setUpdateInterval(10)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .build(RowboatEntity.ID)));
     }
 }

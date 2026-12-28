@@ -62,6 +62,11 @@ public class ModItemsImpl {
                     shipItems.add(ModItems.DRAKKAR_ITEMS.get(type));
                     shipItems.add(ModItems.GALLEON_ITEMS.get(type));
                     shipItems.add(ModItems.CARAVEL_ITEMS.get(type));
+                    shipItems.add(ModItems.CARRACK_ITEMS.get(type));
+                    shipItems.add(ModItems.WAR_GALLEY_ITEMS.get(type));
+                    shipItems.add(ModItems.XEBEC_ITEMS.get(type));
+                    shipItems.add(ModItems.HULK_ITEMS.get(type));
+                    shipItems.add(ModItems.ROWBOAT_ITEMS.get(type));
                 }
                 entries.addBefore(Items.RAIL, shipItems.toArray(Item[]::new));
             });
@@ -88,6 +93,11 @@ public class ModItemsImpl {
 			register(name + "_" + DrakkarEntity.ID,  new DrakkarItem(type, new Item.Properties().stacksTo(1)));
             register(name + "_" + GalleonEntity.ID,  new GalleonItem(type, new Item.Properties().stacksTo(1)));
             register(name + "_" + CaravelEntity.ID,  new CaravelItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + CarrackEntity.ID,  new CarrackItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + WarGalleyEntity.ID,  new WarGalleyItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + XebecEntity.ID,  new XebecItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + HulkEntity.ID,  new HulkItem(type, new Item.Properties().stacksTo(1)));
+            register(name + "_" + RowboatEntity.ID,  new RowboatItem(type, new Item.Properties().stacksTo(1)));
         }
     }
 

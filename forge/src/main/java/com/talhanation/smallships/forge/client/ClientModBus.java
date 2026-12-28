@@ -52,6 +52,11 @@ public class ClientModBus {
         event.registerEntityRenderer(ModEntityTypes.DHOW, DhowRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.GALLEON, GalleonRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.CARAVEL, CaravelRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.CARRACK, CarrackRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.WAR_GALLEY, WarGalleyRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.XEBEC, XebecRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.HULK, HulkRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.ROWBOAT, RowboatRenderer::new);
     }
 
     @SubscribeEvent
@@ -69,6 +74,11 @@ public class ClientModBus {
         event.registerLayerDefinition(DrakkarModel.LAYER_LOCATION, DrakkarModel::createBodyLayer);
         event.registerLayerDefinition(DhowModel.LAYER_LOCATION, DhowModel::createBodyLayer);
         event.registerLayerDefinition(CaravelModel.LAYER_LOCATION, CaravelModel::createBodyLayer);
+        event.registerLayerDefinition(CarrackModel.LAYER_LOCATION, CarrackModel::createBodyLayer);
+        event.registerLayerDefinition(WarGalleyModel.LAYER_LOCATION, WarGalleyModel::createBodyLayer);
+        event.registerLayerDefinition(XebecModel.LAYER_LOCATION, XebecModel::createBodyLayer);
+        event.registerLayerDefinition(HulkModel.LAYER_LOCATION, HulkModel::createBodyLayer);
+        event.registerLayerDefinition(RowboatModel.LAYER_LOCATION, RowboatModel::createBodyLayer);
         event.registerLayerDefinition(GalleonModel.LAYER_LOCATION, GalleonModel::createBodyLayer);
     }
 

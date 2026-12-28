@@ -188,6 +188,31 @@ public class SmallShipsConfig {
         public static ForgeConfigSpec.ConfigValue<Integer> shipContainerCaravelContainerSize;
         public static ForgeConfigSpec.EnumValue<Ship.BiomeModifierType> shipModifierCaravelBiome;
 
+        //////////////////////////////////////CARRACK///////////////////////////////////////////
+        public static ShipAttributes carrackAttributes;
+        public static ForgeConfigSpec.ConfigValue<Integer> shipContainerCarrackContainerSize;
+        public static ForgeConfigSpec.EnumValue<Ship.BiomeModifierType> shipModifierCarrackBiome;
+
+        //////////////////////////////////////WAR GALLEY///////////////////////////////////////////
+        public static ShipAttributes warGalleyAttributes;
+        public static ForgeConfigSpec.ConfigValue<Integer> shipContainerWarGalleyContainerSize;
+        public static ForgeConfigSpec.EnumValue<Ship.BiomeModifierType> shipModifierWarGalleyBiome;
+
+        //////////////////////////////////////XEBEC///////////////////////////////////////////
+        public static ShipAttributes xebecAttributes;
+        public static ForgeConfigSpec.ConfigValue<Integer> shipContainerXebecContainerSize;
+        public static ForgeConfigSpec.EnumValue<Ship.BiomeModifierType> shipModifierXebecBiome;
+
+        //////////////////////////////////////HULK///////////////////////////////////////////
+        public static ShipAttributes hulkAttributes;
+        public static ForgeConfigSpec.ConfigValue<Integer> shipContainerHulkContainerSize;
+        public static ForgeConfigSpec.EnumValue<Ship.BiomeModifierType> shipModifierHulkBiome;
+
+        //////////////////////////////////////ROWING BOAT///////////////////////////////////////////
+        public static ShipAttributes rowboatAttributes;
+        public static ForgeConfigSpec.ConfigValue<Integer> shipContainerRowboatContainerSize;
+        public static ForgeConfigSpec.EnumValue<Ship.BiomeModifierType> shipModifierRowboatBiome;
+
         public static ForgeConfigSpec.DoubleValue waterAnimalFleeRadius;
         public static ForgeConfigSpec.DoubleValue waterAnimalFleeSpeed;
         public static ForgeConfigSpec.DoubleValue waterAnimalFleeDistance;
@@ -551,6 +576,166 @@ public class SmallShipsConfig {
         builder.comment("Specify biome type for the Caravel. Can be NONE, COLD, NEUTRAL, or WARM");
         Server.shipModifierCaravelBiome = builder
                 .defineEnum("shipModifierCaravelBiome", Ship.BiomeModifierType.NONE);
+
+        builder.pop();
+        builder.pop();
+
+        //////////////////////////////////////CARRACK///////////////////////////////////////////
+
+        builder.push("Carrack");
+
+        builder.comment("Default attributes for the Carrack. Speed in km/h, Health in default mc health points");
+        builder.push("Attributes");
+
+        Server.carrackAttributes = defineAttributes(builder, "shipAttributeCarrack",
+                550.0D, 26.0D, 0.1D, 2.5D, 0.009D, 0.550D);
+
+        builder.pop();
+
+
+        builder.comment("Default configs for the container of the Carrack.");
+        builder.push("Container");
+
+        builder.comment("Set container size for the Carrack (value must be divisible by 9 and bigger than 0).");
+        Server.shipContainerCarrackContainerSize = builder
+                .define("shipContainerCarrackContainerSize", 189, e -> e instanceof Integer i && i % 9 == 0 && i > 0);
+
+        builder.pop();
+
+        builder.comment("Carrack specific speed modifiers.");
+        builder.push("Modifier");
+
+        builder.comment("Specify biome type for the Carrack. Can be NONE, COLD, NEUTRAL, or WARM");
+        Server.shipModifierCarrackBiome = builder
+                .defineEnum("shipModifierCarrackBiome", Ship.BiomeModifierType.NONE);
+
+        builder.pop();
+        builder.pop();
+
+        //////////////////////////////////////WAR GALLEY///////////////////////////////////////////
+
+        builder.push("WarGalley");
+
+        builder.comment("Default attributes for the War Galley. Speed in km/h, Health in default mc health points");
+        builder.push("Attributes");
+
+        Server.warGalleyAttributes = defineAttributes(builder, "shipAttributeWarGalley",
+                320.0D, 33.0D, 0.1D, 3.75D, 0.010D, 0.750D);
+
+        builder.pop();
+
+
+        builder.comment("Default configs for the container of the WarGalley.");
+        builder.push("Container");
+
+        builder.comment("Set container size for the War Galley (value must be divisible by 9 and bigger than 0).");
+        Server.shipContainerWarGalleyContainerSize = builder
+                .define("shipContainerWarGalleyContainerSize", 81, e -> e instanceof Integer i && i % 9 == 0 && i > 0);
+
+        builder.pop();
+
+        builder.comment("WarGalley specific speed modifiers.");
+        builder.push("Modifier");
+
+        builder.comment("Specify biome type for the War Galley. Can be NONE, COLD, NEUTRAL, or WARM");
+        Server.shipModifierWarGalleyBiome = builder
+                .defineEnum("shipModifierWarGalleyBiome", Ship.BiomeModifierType.NONE);
+
+        builder.pop();
+        builder.pop();
+
+        //////////////////////////////////////XEBEC///////////////////////////////////////////
+
+        builder.push("Xebec");
+
+        builder.comment("Default attributes for the Xebec. Speed in km/h, Health in default mc health points");
+        builder.push("Attributes");
+
+        Server.xebecAttributes = defineAttributes(builder, "shipAttributeXebec",
+                280.0D, 36.0D, 0.1D, 4.5D, 0.011D, 0.750D);
+
+        builder.pop();
+
+
+        builder.comment("Default configs for the container of the Xebec.");
+        builder.push("Container");
+
+        builder.comment("Set container size for the Xebec (value must be divisible by 9 and bigger than 0).");
+        Server.shipContainerXebecContainerSize = builder
+                .define("shipContainerXebecContainerSize", 81, e -> e instanceof Integer i && i % 9 == 0 && i > 0);
+
+        builder.pop();
+
+        builder.comment("Xebec specific speed modifiers.");
+        builder.push("Modifier");
+
+        builder.comment("Specify biome type for the Xebec. Can be NONE, COLD, NEUTRAL, or WARM");
+        Server.shipModifierXebecBiome = builder
+                .defineEnum("shipModifierXebecBiome", Ship.BiomeModifierType.NONE);
+
+        builder.pop();
+        builder.pop();
+
+        //////////////////////////////////////HULK///////////////////////////////////////////
+
+        builder.push("Hulk");
+
+        builder.comment("Default attributes for the Hulk. Speed in km/h, Health in default mc health points");
+        builder.push("Attributes");
+
+        Server.hulkAttributes = defineAttributes(builder, "shipAttributeHulk",
+                450.0D, 24.0D, 0.1D, 2.5D, 0.008D, 0.550D);
+
+        builder.pop();
+
+
+        builder.comment("Default configs for the container of the Hulk.");
+        builder.push("Container");
+
+        builder.comment("Set container size for the Hulk (value must be divisible by 9 and bigger than 0).");
+        Server.shipContainerHulkContainerSize = builder
+                .define("shipContainerHulkContainerSize", 216, e -> e instanceof Integer i && i % 9 == 0 && i > 0);
+
+        builder.pop();
+
+        builder.comment("Hulk specific speed modifiers.");
+        builder.push("Modifier");
+
+        builder.comment("Specify biome type for the Hulk. Can be NONE, COLD, NEUTRAL, or WARM");
+        Server.shipModifierHulkBiome = builder
+                .defineEnum("shipModifierHulkBiome", Ship.BiomeModifierType.NONE);
+
+        builder.pop();
+        builder.pop();
+
+        //////////////////////////////////////ROWING BOAT///////////////////////////////////////////
+
+        builder.push("Rowboat");
+
+        builder.comment("Default attributes for the Rowing Boat. Speed in km/h, Health in default mc health points");
+        builder.push("Attributes");
+
+        Server.rowboatAttributes = defineAttributes(builder, "shipAttributeRowboat",
+                60.0D, 20.0D, 0.1D, 5.0D, 0.015D, 0.900D);
+
+        builder.pop();
+
+
+        builder.comment("Default configs for the container of the Rowboat.");
+        builder.push("Container");
+
+        builder.comment("Set container size for the Rowing Boat (value must be divisible by 9 and bigger than 0).");
+        Server.shipContainerRowboatContainerSize = builder
+                .define("shipContainerRowboatContainerSize", 27, e -> e instanceof Integer i && i % 9 == 0 && i > 0);
+
+        builder.pop();
+
+        builder.comment("Rowboat specific speed modifiers.");
+        builder.push("Modifier");
+
+        builder.comment("Specify biome type for the Rowing Boat. Can be NONE, COLD, NEUTRAL, or WARM");
+        Server.shipModifierRowboatBiome = builder
+                .defineEnum("shipModifierRowboatBiome", Ship.BiomeModifierType.NONE);
 
         builder.pop();
         builder.pop();

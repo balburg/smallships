@@ -1,0 +1,17 @@
+{
+  "build_time": 600,
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 29
+    },
+    {
+      "item": "minecraft:string",
+      "count": 4
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 4
+    }
+  ]
+}

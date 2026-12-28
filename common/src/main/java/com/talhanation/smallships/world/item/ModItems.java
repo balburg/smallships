@@ -30,6 +30,11 @@ public class ModItems {
     public static final Map<Boat.Type, Item> DRAKKAR_ITEMS = new HashMap<>(Boat.Type.values().length);
     public static final Map<Boat.Type, Item> GALLEON_ITEMS = new HashMap<>(Boat.Type.values().length);
     public static final Map<Boat.Type, Item> CARAVEL_ITEMS = new HashMap<>(Boat.Type.values().length);
+    public static final Map<Boat.Type, Item> CARRACK_ITEMS = new HashMap<>(Boat.Type.values().length);
+    public static final Map<Boat.Type, Item> WAR_GALLEY_ITEMS = new HashMap<>(Boat.Type.values().length);
+    public static final Map<Boat.Type, Item> XEBEC_ITEMS = new HashMap<>(Boat.Type.values().length);
+    public static final Map<Boat.Type, Item> HULK_ITEMS = new HashMap<>(Boat.Type.values().length);
+    public static final Map<Boat.Type, Item> ROWBOAT_ITEMS = new HashMap<>(Boat.Type.values().length);
     static {
         Boat.Type[] boatTypes = Boat.Type.values();
         for (Boat.Type type : boatTypes) {
@@ -41,6 +46,11 @@ public class ModItems {
             DRAKKAR_ITEMS.put(type, getItem(name + "_" + DrakkarEntity.ID));
             GALLEON_ITEMS.put(type, getItem(name + "_" + GalleonEntity.ID));
             CARAVEL_ITEMS.put(type, getItem(name + "_" + CaravelEntity.ID));
+            CARRACK_ITEMS.put(type, getItem(name + "_" + CarrackEntity.ID));
+            WAR_GALLEY_ITEMS.put(type, getItem(name + "_" + WarGalleyEntity.ID));
+            XEBEC_ITEMS.put(type, getItem(name + "_" + XebecEntity.ID));
+            HULK_ITEMS.put(type, getItem(name + "_" + HulkEntity.ID));
+            ROWBOAT_ITEMS.put(type, getItem(name + "_" + RowboatEntity.ID));
         }
     }
 

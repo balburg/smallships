@@ -8,6 +8,7 @@ import com.talhanation.smallships.client.model.sail.banner.*;
 import com.talhanation.smallships.world.entity.ship.*;
 import com.talhanation.smallships.world.inventory.ModMenuTypes;
 import net.minecraft.client.gui.screens.MenuScreens;
+import org.joml.Vector3f;
 
 public class ClientInitializer {
     public static void init() {
@@ -31,6 +32,10 @@ public class ClientInitializer {
         ShipRenderRegistry.registerSail(DrakkarEntity.class, new DrakkarSailModel());
         ShipRenderRegistry.registerSail(GalleonEntity.class, new GalleonSailModel());
         ShipRenderRegistry.registerSail(CaravelEntity.class, new CaravelSailModel());
+        ShipRenderRegistry.registerSail(CarrackEntity.class, new CarrackSailModel());
+        ShipRenderRegistry.registerSail(WarGalleyEntity.class, new WarGalleySailModel());
+        ShipRenderRegistry.registerSail(XebecEntity.class, new XebecSailModel());
+        ShipRenderRegistry.registerSail(HulkEntity.class, new HulkSailModel());
 
         //MAST BANNER
         ShipRenderRegistry.registerMastBanner(CogEntity.class, new CogMastBannerModel());
@@ -38,6 +43,14 @@ public class ClientInitializer {
         ShipRenderRegistry.registerMastBanner(DrakkarEntity.class, new DrakkarMastBannerModel());
         ShipRenderRegistry.registerMastBanner(DhowEntity.class, new DhowMastBannerModel());
         ShipRenderRegistry.registerMastBanner(CaravelEntity.class, new CaravelMastBannerModel());
+        ShipRenderRegistry.registerMastBanner(CarrackEntity.class, new PoleFlagsModel(
+                new Vector3f(0.2F, 13.4F, 0.0F), new Vector3f(4.9F, 11.1F, 0.0F), new Vector3f(-4.9F, 10.7F, 0.0F)));
+        ShipRenderRegistry.registerMastBanner(WarGalleyEntity.class, new PoleFlagsModel(
+                new Vector3f(0.2F, 9.9F, 0.0F), new Vector3f(4.35F, 8.4F, 0.0F)));
+        ShipRenderRegistry.registerMastBanner(XebecEntity.class, new PoleFlagsModel(
+                new Vector3f(0.4F, 10.9F, 0.0F), new Vector3f(5.0F, 9.0F, 0.0F), new Vector3f(-4.3F, 8.6F, 0.0F)));
+        ShipRenderRegistry.registerMastBanner(HulkEntity.class, new PoleFlagsModel(
+                new Vector3f(-0.4F, 13.2F, 0.0F), new Vector3f(-5.2F, 9.5F, 0.0F)));
         ShipRenderRegistry.registerMastBanner(BriggEntity.class, new BriggMastBannerModel());
         ShipRenderRegistry.registerMastBanner(GalleonEntity.class, new GalleonMastBannerModel());
 
@@ -47,6 +60,10 @@ public class ClientInitializer {
         ShipRenderRegistry.registerSailBanner(DrakkarEntity.class, new DrakkarSailBannerModel());
         ShipRenderRegistry.registerSailBanner(DhowEntity.class, new DhowSailBannerModel());
         ShipRenderRegistry.registerSailBanner(CaravelEntity.class, new CaravelSailBannerModel());
+        ShipRenderRegistry.registerSailBanner(CarrackEntity.class, new ClothSailBannerModel(CarrackSailModel.MAIN, CarrackSailModel.FORE));
+        ShipRenderRegistry.registerSailBanner(WarGalleyEntity.class, new ClothSailBannerModel(WarGalleySailModel.MAIN));
+        ShipRenderRegistry.registerSailBanner(XebecEntity.class, new ClothSailBannerModel(XebecSailModel.MAIN));
+        ShipRenderRegistry.registerSailBanner(HulkEntity.class, new ClothSailBannerModel(HulkSailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(BriggEntity.class, new BriggSailBannerModel());
         ShipRenderRegistry.registerSailBanner(GalleonEntity.class, new GalleonSailBannerModel());
     }
