@@ -1611,7 +1611,31 @@ public abstract class Ship extends Boat {
     @Override
     // keep until multi part entity, otherwise entity just vanishes (stops rendering) on screen edges
     public @NotNull AABB getBoundingBoxForCulling() {
-        return this.getBoundingBox().inflate(5.0D);
+        // the box of the entity is far smaller than the ship: take in both ends and the masts
+        double length = 5.0D;
+        double height = 5.0D;
+        for (ShipPartEntity.Definition part : this.getParts()) {
+            length = Math.max(length, Math.abs(part.v()) + part.width());
+            height = Math.max(height, part.y() + part.height());
+        }
+        return this.getBoundingBox().inflate(length, 5.0D, length).expandTowards(0.0D, height, 0.0D);
+    }
+
+    /**
+     * Whether a player may use the screen of this ship: anyone on board, and
+     * anyone within eight blocks of the hull. Vanilla measures from the middle
+     * of the entity, which is further than that from the helm of a long ship.
+     */
+    public boolean isWithinReach(Player player) {
+        if (this.isRemoved()) return false;
+        if (player.getVehicle() == this) return true;
+        double range = 8.0D;
+        if (this.position().closerThan(player.position(), range)) return true;
+        for (ShipPartEntity.Definition part : this.getParts()) {
+            AABB box = part.boxAt(this.getX(), this.getY(), this.getZ(), this.getYRot());
+            if (box.distanceToSqr(player.position()) < range * range) return true;
+        }
+        return false;
     }
 
     /**
