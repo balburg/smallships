@@ -8,6 +8,8 @@ import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.config.IConfigSpec;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
@@ -890,14 +892,18 @@ public class SmallShipsConfig {
     }
 
     public static boolean updateConfig(ModConfigWrapper config) {
-        int oldSchematicVersion = getSchematicVersion(config);
-        boolean hasBeenUpdated = switch (config.getType()) {
-            case SERVER -> updateConfig(config, serverSchematicUpdater);
-            case CLIENT -> updateConfig(config, clientSchematicUpdater);
-            case COMMON -> false;
+        // The config loader completes an older file and reads it again on a thread of
+        // its own, and empties the values while it does. There is nothing to update
+        // then, and this gets called once more as soon as the values are back.
+        Integer schematicVersion = getSchematicVersion(config);
+        if (schematicVersion == null) return false;
+        List<Consumer<ModConfigWrapper>> schematicUpdater = switch (config.getType()) {
+            case SERVER -> serverSchematicUpdater;
+            case CLIENT -> clientSchematicUpdater;
+            case COMMON -> List.of();
         };
-        int newSchematicVersion = getSchematicVersion(config);
-        if (hasBeenUpdated) SmallShipsMod.LOGGER.warn("Updated config values of {} from schematic version {} to {}!", config.getFileName(), oldSchematicVersion, newSchematicVersion);
+        boolean hasBeenUpdated = updateConfig(config, schematicVersion, schematicUpdater);
+        if (hasBeenUpdated) SmallShipsMod.LOGGER.warn("Updated config values of {} from schematic version {} to {}!", config.getFileName(), schematicVersion, schematicUpdater.size() + 1);
         return hasBeenUpdated;
     }
 
@@ -917,10 +923,10 @@ public class SmallShipsConfig {
         // To make a config update add a new element like the above to the schematic Updater field (don't ever change the order!) and don't forget to increment the default schematicVersion the setup method
     }
     private static final List<Consumer<ModConfigWrapper>> clientSchematicUpdater = new ArrayList<>();
-    private static boolean updateConfig(ModConfigWrapper config, List<Consumer<ModConfigWrapper>> schematicUpdater) {
+    private static boolean updateConfig(ModConfigWrapper config, int schematicVersion, List<Consumer<ModConfigWrapper>> schematicUpdater) {
         if (config.getFullPath() == null) return false;
-        if (getSchematicVersion(config) < schematicUpdater.size() + 1) {
-            for (int i = getSchematicVersion(config) - 1; i < schematicUpdater.size(); i++) {
+        if (schematicVersion < schematicUpdater.size() + 1) {
+            for (int i = schematicVersion - 1; i < schematicUpdater.size(); i++) {
                 int j = 0;
                 while (true) {
                     try {
@@ -944,8 +950,10 @@ public class SmallShipsConfig {
         return false;
     }
 
-    private static int getSchematicVersion(ModConfigWrapper config) {
-        return config.getConfigData().getInt("schematicVersion");
+    /** Null while the values are missing. Read once and kept, they can go missing at any moment. */
+    @Nullable
+    private static Integer getSchematicVersion(ModConfigWrapper config) {
+        return config.getConfigData().get("schematicVersion") instanceof Number number ? number.intValue() : null;
     }
     private static void setSchematicVersion(ModConfigWrapper config, int i) {
         config.getConfigData().set("schematicVersion", i);
