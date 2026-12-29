@@ -4,6 +4,7 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 /**
@@ -12,6 +13,9 @@ import org.joml.Vector3f;
  * plan of the ship it was drawn from.
  */
 public class HullBuilder {
+    /** Name of the part with everything made of {@link HullMaterial#LIGHT}. */
+    public static final String LAMPS = "lamps";
+
     /**
      * One frame of the hull.
      *
@@ -47,37 +51,77 @@ public class HullBuilder {
         }
     }
 
-    private final PartDefinition parent;
-    private final Vector3f pivot;
-    private int count;
+    /**
+     * One frame of a hull whose ends are raked.
+     *
+     * @param rake how much further along the keel the rail lies than the foot
+     */
+    public record Frame(float x, float low, float top, float rail, float rake) {
+        public Frame(float x, float low, float top, float rail) {
+            this(x, low, top, rail, 0.0F);
+        }
 
-    public HullBuilder(PartDefinition parent) {
-        this(parent, new Vector3f());
+        /** The point of the frame at a share of its height, 0 at the keel and 1 at the rail. */
+        private Vector3f at(float keel, float share) {
+            return new Vector3f(this.x + this.rake * share, keel + (this.rail - keel) * share,
+                    this.low + (this.top - this.low) * (float) Math.pow(Math.max(0.0F, share), 0.6D));
+        }
     }
 
-    private HullBuilder(PartDefinition parent, Vector3f pivot) {
+    /** A row of planks in another material than the rest, counted from the keel. */
+    public record Band(int row, HullMaterial material) {
+    }
+
+    private final PartDefinition parent;
+    private final Vector3f pivot;
+    private final Vector3f scale;
+    /** Everything that shines lies in one part of its own, so that it can be drawn bright at night. */
+    private final Lamps lamps;
+    private int count;
+
+    private static final class Lamps {
+        private final PartDefinition part;
+        private int count;
+
+        private Lamps(PartDefinition part) {
+            this.part = part;
+        }
+    }
+
+    public HullBuilder(PartDefinition parent) {
+        this(parent, new Vector3f(), new Vector3f(1.0F), new Lamps(parent.addOrReplaceChild(LAMPS, CubeListBuilder.create(), PartPose.ZERO)));
+    }
+
+    private HullBuilder(PartDefinition parent, Vector3f pivot, Vector3f scale, Lamps lamps) {
         this.parent = parent;
         this.pivot = pivot;
+        this.scale = scale;
+        this.lamps = lamps;
+    }
+
+    /** The same plan drawn at another size: all points and thicknesses are multiplied. */
+    public HullBuilder scaled(float x, float y, float z) {
+        return new HullBuilder(this.parent, this.pivot, new Vector3f(x, y, z).mul(this.scale), this.lamps);
     }
 
     /** A named part of the model, for whatever has to be hidden on its own. */
     public HullBuilder group(String name) {
-        return new HullBuilder(this.parent.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.ZERO), this.pivot);
+        return new HullBuilder(this.parent.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.ZERO), this.pivot, this.scale, this.lamps);
     }
 
     /** A named part that turns around the given point; coordinates stay those of the ship. */
     public HullBuilder group(String name, float x, float y, float z) {
-        Vector3f point = ShipFrame.toModel(x, y, z);
+        Vector3f point = ShipFrame.toModel(new Vector3f(x, y, z).mul(this.scale));
         PartPose pose = PartPose.offset(point.x - this.pivot.x, point.y - this.pivot.y, point.z - this.pivot.z);
-        return new HullBuilder(this.parent.addOrReplaceChild(name, CubeListBuilder.create(), pose), point);
+        return new HullBuilder(this.parent.addOrReplaceChild(name, CubeListBuilder.create(), pose), point, this.scale, this.lamps);
     }
 
     /** An upright box between two corners. */
     public void box(HullMaterial material, float x0, float y0, float z0, float x1, float y1, float z1) {
-        float lengthX = Math.abs(x1 - x0);
-        float lengthY = Math.abs(y1 - y0);
-        float lengthZ = Math.abs(z1 - z0);
-        Vector3f center = new Vector3f((x0 + x1) / 2.0F, (y0 + y1) / 2.0F, (z0 + z1) / 2.0F);
+        float lengthX = Math.abs(x1 - x0) * this.scale.x;
+        float lengthY = Math.abs(y1 - y0) * this.scale.y;
+        float lengthZ = Math.abs(z1 - z0) * this.scale.z;
+        Vector3f center = new Vector3f((x0 + x1) / 2.0F, (y0 + y1) / 2.0F, (z0 + z1) / 2.0F).mul(this.scale);
         Vector3f alongX = new Vector3f(1.0F, 0.0F, 0.0F);
         Vector3f alongY = new Vector3f(0.0F, 1.0F, 0.0F);
         Vector3f alongZ = new Vector3f(0.0F, 0.0F, 1.0F);
@@ -99,12 +143,13 @@ public class HullBuilder {
 
     /** A beam from one point to another, its height kept as upright as the slope allows. */
     public void beam(HullMaterial material, float x0, float y0, float z0, float x1, float y1, float z1, float thickness, float height) {
-        Vector3f along = new Vector3f(x1 - x0, y1 - y0, z1 - z0);
+        Vector3f along = new Vector3f(x1 - x0, y1 - y0, z1 - z0).mul(this.scale);
         float length = along.length();
         along.normalize();
         Vector3f up = Math.abs(along.y) > 0.98F ? new Vector3f(1.0F, 0.0F, 0.0F) : new Vector3f(0.0F, 1.0F, 0.0F);
         up.sub(new Vector3f(along).mul(up.dot(along))).normalize();
-        this.timber(material, new Vector3f((x0 + x1) / 2.0F, (y0 + y1) / 2.0F, (z0 + z1) / 2.0F), along, up, length, height, thickness);
+        this.timber(material, new Vector3f((x0 + x1) / 2.0F, (y0 + y1) / 2.0F, (z0 + z1) / 2.0F).mul(this.scale), along, up,
+                length, height * this.scale.y, thickness * this.scale.z);
     }
 
     /** The same beam to port and to starboard. */
@@ -192,6 +237,81 @@ public class HullBuilder {
         }
     }
 
+    /**
+     * A hull of raked frames.
+     *
+     * @param rows  how many rows of planks a side has
+     * @param lap   how far every second row stands proud of its neighbours
+     * @param wales heights of the dark wales, as shares of the side
+     * @param bands rows that are painted
+     */
+    public void planking(Frame[] frames, float keel, int rows, float lap, GunPort[] ports, float[] wales, Band... bands) {
+        for (int i = 0; i < frames.length - 1; i++) {
+            Frame a = frames[i];
+            Frame b = frames[i + 1];
+            float height = (Math.max(a.rail, b.rail) - keel) / rows + 0.04F;
+            for (int row = 0; row < rows; row++) {
+                HullMaterial material = HullMaterial.PLANK;
+                for (Band band : bands) if (band.row == row) material = band.material;
+                float share = (row + 0.5F) / rows;
+                this.plank(material, a.at(keel, share), b.at(keel, share), lap * (row % 2), 0.15F, height, ports);
+            }
+            for (float wale : wales) {
+                this.plank(HullMaterial.DARK, a.at(keel, wale), b.at(keel, wale), 0.09F, 0.16F, 0.18F, ports);
+            }
+            // the bottom, in widths that a timber can have
+            float bottom = Math.min(a.low, b.low) * 2.0F + 0.1F;
+            if (bottom > 0.3F) {
+                int planks = Mth.ceil(bottom / 1.6F);
+                for (int plank = 0; plank < planks; plank++) {
+                    float z = bottom * ((plank + 0.5F) / planks - 0.5F);
+                    this.beam(HullMaterial.DARK, a.x, keel, z, b.x, keel, z, bottom / planks, 0.14F);
+                }
+            }
+        }
+        this.cheeks(frames[0], keel, -1);
+        this.cheeks(frames[frames.length - 1], keel, 1);
+        for (GunPort port : ports) {
+            this.portFrame(port, halfAt(frames, keel, port.aft(), port.sill), halfAt(frames, keel, port.fore(), port.sill), Float.MAX_VALUE);
+        }
+    }
+
+    private void plank(HullMaterial material, Vector3f a, Vector3f b, float outwards, float thickness, float height, GunPort[] ports) {
+        this.siding(material, a.x, a.y, a.z + outwards, b.x, b.y, b.z + outwards, thickness, height, ports);
+    }
+
+    /** Timbers that cover the ends of the planks where a hull runs out sharp. */
+    private void cheeks(Frame frame, float keel, int end) {
+        if (frame.low >= 0.3F) return;
+        final int pieces = 4;
+        for (int i = 0; i < pieces; i++) {
+            Vector3f a = frame.at(keel, (float) i / pieces);
+            Vector3f b = frame.at(keel, (float) (i + 1) / pieces);
+            this.beams(HullMaterial.DARK, a.x - end * 0.1F, a.y - 0.05F, a.z + 0.06F, b.x - end * 0.1F, b.y + 0.05F, b.z + 0.06F, 0.14F, 0.52F);
+        }
+    }
+
+    /** Half the width of a raked hull at a point of its side. */
+    public static float halfAt(Frame[] frames, float keel, float x, float y) {
+        for (int i = 0; i < frames.length - 1; i++) {
+            Vector3f a = frames[i].at(keel, (y - keel) / (frames[i].rail - keel));
+            Vector3f b = frames[i + 1].at(keel, (y - keel) / (frames[i + 1].rail - keel));
+            if (x <= b.x || i == frames.length - 2) {
+                return Mth.lerp(Mth.clamp((x - a.x) / (b.x - a.x), 0.0F, 1.0F), a.z, b.z);
+            }
+        }
+        return 0.0F;
+    }
+
+    /** The outline of a raked hull at one height, for its decks. */
+    public static Edge[] outline(Frame[] frames, float keel, float y, float... stations) {
+        Edge[] outline = new Edge[stations.length];
+        for (int i = 0; i < stations.length; i++) {
+            outline[i] = new Edge(stations[i], halfAt(frames, keel, stations[i], y));
+        }
+        return outline;
+    }
+
     private static float level(Section section, float keel, float share) {
         return keel + (section.rail - keel) * share;
     }
@@ -244,8 +364,13 @@ public class HullBuilder {
 
     /** Painted boards, posts and a handrail along both sides of a deck. */
     public void railing(Edge[] outline, float y, float height) {
+        this.railing(HullMaterial.PAINT, outline, y, height);
+    }
+
+    /** @param boards the material of the boards at the foot, null for an open railing */
+    public void railing(@Nullable HullMaterial boards, Edge[] outline, float y, float height) {
         this.walls(HullMaterial.DARK, outline, y + height - 0.14F, y + height, 0.0F, 0.18F);
-        this.walls(HullMaterial.PAINT, outline, y, y + 0.32F, 0.0F, 0.1F);
+        if (boards != null) this.walls(boards, outline, y, y + 0.32F, 0.0F, 0.1F);
         for (int i = 0; i < outline.length - 1; i++) {
             Edge a = outline[i];
             Edge b = outline[i + 1];
@@ -255,6 +380,17 @@ public class HullBuilder {
                 float z = a.half + (b.half - a.half) * post / posts;
                 this.boxes(HullMaterial.DARK, x - 0.06F, y, z - 0.06F, x + 0.06F, y + height, z + 0.06F);
             }
+        }
+    }
+
+    /** The same railing across the ship. */
+    public void crossRailing(@Nullable HullMaterial boards, float x, float half, float y, float height) {
+        this.box(HullMaterial.DARK, x - 0.08F, y + height - 0.13F, -half, x + 0.08F, y + height, half);
+        if (boards != null) this.box(boards, x - 0.05F, y, -half, x + 0.05F, y + 0.3F, half);
+        int posts = Math.max(1, Math.round(half * 2.0F / 0.55F));
+        for (int post = 0; post <= posts; post++) {
+            float z = -half + 2.0F * half * post / posts;
+            this.box(HullMaterial.DARK, x - 0.055F, y, z - 0.055F, x + 0.055F, y + height, z + 0.055F);
         }
     }
 
@@ -272,9 +408,19 @@ public class HullBuilder {
 
     /** Cloth stretched lengthwise between two heights, one facet of an awning. */
     public void sheet(HullMaterial material, float x0, float x1, float y0, float z0, float y1, float z1, float thickness) {
-        Vector3f width = new Vector3f(0.0F, y1 - y0, z1 - z0);
-        Vector3f center = new Vector3f((x0 + x1) / 2.0F, (y0 + y1) / 2.0F, (z0 + z1) / 2.0F);
-        this.timber(material, center, new Vector3f(1.0F, 0.0F, 0.0F), new Vector3f(width).normalize(), Math.abs(x1 - x0), width.length() + 0.03F, thickness);
+        Vector3f width = new Vector3f(0.0F, y1 - y0, z1 - z0).mul(this.scale);
+        Vector3f center = new Vector3f((x0 + x1) / 2.0F, (y0 + y1) / 2.0F, (z0 + z1) / 2.0F).mul(this.scale);
+        this.timber(material, center, new Vector3f(1.0F, 0.0F, 0.0F), new Vector3f(width).normalize(), Math.abs(x1 - x0) * this.scale.x, width.length() + 0.03F, thickness);
+    }
+
+    /** A mast that leans, its head further forward than its foot. */
+    public void rakedMast(float x, float y0, float y1, float width, float rake) {
+        float half = width / 2.0F + 0.04F;
+        this.beam(HullMaterial.MAST, x, y0, 0.0F, x + rake, y1, 0.0F, width, width);
+        for (float y = y0 + 1.6F; y < y1 - 0.9F; y += 2.0F) {
+            float middle = x + rake * (y - y0) / (y1 - y0);
+            this.box(HullMaterial.ROPE, middle - half - 0.02F, y, -half, middle + half + 0.02F, y + 0.14F, half);
+        }
     }
 
     /** A mast with rope lashings. */
@@ -325,7 +471,9 @@ public class HullBuilder {
         Vector3f axisY = new Vector3f(up.x, up.y, -up.z);
         Vector3f axisZ = new Vector3f(axisX).cross(axisY);
         Vector3f angles = ShipFrame.angles(axisX, axisY, axisZ);
-        Vector3f offset = ShipFrame.toModel(center).sub(this.pivot);
+        boolean shines = material == HullMaterial.LIGHT;
+        Vector3f offset = ShipFrame.toModel(center);
+        if (!shines) offset.sub(this.pivot);
 
         float sizeX = length * ShipFrame.UNITS;
         float sizeY = height * ShipFrame.UNITS;
@@ -333,7 +481,7 @@ public class HullBuilder {
         // every timber starts somewhere else in the band, or all seams would line
         // up - the stripes of the awning have to
         int u = material == HullMaterial.AWNING ? 0 : (this.count * 37) % HullMaterial.TEXTURE_SIZE;
-        this.parent.addOrReplaceChild("timber_" + this.count++,
+        (shines ? this.lamps.part : this.parent).addOrReplaceChild("timber_" + (shines ? this.lamps.count++ : this.count++),
                 CubeListBuilder.create().texOffs(u, material.bandStart()).addBox(-sizeX / 2.0F, -sizeY / 2.0F, -sizeZ / 2.0F, sizeX, sizeY, sizeZ),
                 PartPose.offsetAndRotation(offset.x, offset.y, offset.z, angles.x, angles.y, angles.z));
     }

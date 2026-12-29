@@ -6,8 +6,6 @@ import com.talhanation.smallships.world.entity.ship.hitbox.ShipPartEntity;
 import com.talhanation.smallships.world.entity.ship.seat.ShipSeat;
 import com.talhanation.smallships.world.entity.ship.abilities.*;
 import com.talhanation.smallships.world.item.ModItems;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
@@ -17,7 +15,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -72,37 +69,46 @@ public class DhowEntity extends ContainerShip implements Bannerable, Sailable, C
         return SmallShipsConfig.Server.shipModifierDhowBiome.get();
     }
 
+    /**
+     * A box has a square footprint, so the hull is a row of them.
+     * The masts lean forward, their boxes stand where a player meets them.
+     */
     private static final List<ShipPartEntity.Definition> PARTS = List.of(
-            ShipPartEntity.Definition.hull(-4.0F, 1.0F, 0.0F, 2.0F, 0.6F),//back
-            ShipPartEntity.Definition.hull(-2.5F, 0.0F, 0.0F, 2.5F, 1.6F),//middle back
-            ShipPartEntity.Definition.hull(2.5F, 0.0F, 0.0F, 2.5F, 1.6F),//middle front
-            ShipPartEntity.Definition.hull(0.0F, 0.0F, 0.0F, 3.5F, 1.6F),//middle
-            ShipPartEntity.Definition.hull(3.5F, 0.0F, 0.0F, 2.0F, 1.6F),//front
-            ShipPartEntity.Definition.mast(2.2F, 0.0F, 0.30F, 8.5F),//front mast
-            ShipPartEntity.Definition.mast(-2.3F, 0.0F, 0.30F, 9.5F));//back mast
+            ShipPartEntity.Definition.hull(-1.4F, 0.0F, 0.0F, 3.4F, 1.66F),//waist aft
+            ShipPartEntity.Definition.hull(0.8F, 0.0F, 0.0F, 3.2F, 1.66F),//waist
+            ShipPartEntity.Definition.hull(2.6F, 0.0F, 0.0F, 2.2F, 1.66F),//waist forward
+            ShipPartEntity.Definition.hull(3.8F, 0.6F, 0.0F, 1.5F, 1.91F),//foredeck
+            ShipPartEntity.Definition.hull(4.9F, 1.2F, 0.0F, 0.9F, 1.4F),//bow
+            ShipPartEntity.Definition.hull(5.9F, 2.0F, 0.0F, 0.8F, 1.2F),//stem
+            ShipPartEntity.Definition.hull(-4.1F, 0.0F, 0.4F, 2.4F, 2.66F),//poop, starboard
+            ShipPartEntity.Definition.hull(-4.1F, 0.0F, -0.4F, 2.4F, 2.66F),//poop, port
+            ShipPartEntity.Definition.hull(-2.65F, 1.66F, 0.0F, 0.6F, 0.5F),//step to the poop
+            ShipPartEntity.Definition.hull(2.75F, 1.66F, 0.0F, 0.6F, 0.45F),//step to the foredeck
+            ShipPartEntity.Definition.mast(1.55F, 0.0F, 0.4F, 10.2F),//main mast
+            ShipPartEntity.Definition.mast(-2.25F, 0.0F, 0.34F, 8.8F)//mizzen mast
+    );
     @Override
     public List<ShipPartEntity.Definition> getParts() {
         return PARTS;
     }
-    static float deck = 0.35F;
-    private static final List<ShipSeat> SEATS = java.util.List.of(
-            ShipSeat.driver(0, -3.0F, deck + 0.2F,0.7F),
-            ShipSeat.passenger(1, -3.0F,deck + 0.2F, -0.7F),
+    /** Height of the seats on each deck, above the common deck baseline. */
+    private static final float DECK = 0.31F;
+    private static final float POOP = 1.31F;
+    private static final float FOREDECK = 1.16F;
 
-            ShipSeat.cannon(2, -2.0F, deck,0.8F, 0),
-            ShipSeat.cannon(3, -2.0F, deck,-0.8F, 1),
-
-            ShipSeat.gunner(4, -1.0F, deck,0.8F, 0),
-            ShipSeat.gunner(5, -1.0F, deck,-0.8F, 1),
-
-            ShipSeat.gunner(6, 0.0F,deck, 0.8F, 2),
-            ShipSeat.gunner(7, 0.0F, deck,-0.8F, 3),
-
-            ShipSeat.cannon(8, 1.0F,deck, 0.8F, 2),
-            ShipSeat.cannon(9, 1.0F, deck,-0.8F, 3),
-
-            ShipSeat.passenger(10, 2.0F, deck,0.8F),
-            ShipSeat.passenger(11, 2.0F, deck,-0.8F)
+    private static final List<ShipSeat> SEATS = List.of(
+            ShipSeat.driver(0, -4.6F, POOP, 0.0F),
+            ShipSeat.passenger(1, -3.6F, POOP, 1.0F),
+            ShipSeat.cannon(2, -1.75F, DECK, 1.111F, 0),
+            ShipSeat.cannon(3, -1.75F, DECK, -1.111F, 1),
+            ShipSeat.gunner(4, -1.55F, DECK, 0.5F, 0),
+            ShipSeat.gunner(5, -1.55F, DECK, -0.5F, 1),
+            ShipSeat.gunner(6, 0.65F, DECK, 0.5F, 2),
+            ShipSeat.gunner(7, 0.65F, DECK, -0.5F, 3),
+            ShipSeat.cannon(8, 0.85F, DECK, 1.069F, 2),
+            ShipSeat.cannon(9, 0.85F, DECK, -1.069F, 3),
+            ShipSeat.passenger(10, 3.7F, FOREDECK, 0.5F),
+            ShipSeat.passenger(11, 3.7F, FOREDECK, -0.5F)
     );
 
     @Override
@@ -111,25 +117,19 @@ public class DhowEntity extends ContainerShip implements Bannerable, Sailable, C
     }
 
     /**
-     *  Cannon Positioning:
-     *  offset X: Defines the X offset -> positive will increase a placement in ships backward
-     *  offset Y: Defines the Y offset -> positive will increase a placement in height
-     *  offset X: Defines the Z offset -> positive will increase a placement in ships left if its right-sided it will auto negate
-     **/
-    public CannonPosition getCannonPosition(int index){
-        List<CannonPosition> positionList = new ArrayList<>();
-        CannonPosition pos1 = new CannonPosition(1.4, 0.4, 0.6, true);
-        CannonPosition pos2 = new CannonPosition(1.4, 0.4, 0.6, false);
+     * x is positive towards the stern, y upwards and z outwards, on either side.
+     * The slots alternate: even ones to starboard, odd ones to port.
+     */
+    private static final List<CannonPosition> CANNONS = List.of(
+            new CannonPosition(1.346D, 1.82D, 0.855D, true),
+            new CannonPosition(1.346D, 1.82D, 0.855D, false),
+            new CannonPosition(-0.654D, 1.82D, 0.822D, true),
+            new CannonPosition(-0.654D, 1.82D, 0.822D, false)
+    );
 
-        CannonPosition pos3 = new CannonPosition(-0.6, 0.4, 0.6, true);
-        CannonPosition pos4 = new CannonPosition(-0.6, 0.4, 0.6, false);
-
-        positionList.add(pos1);
-        positionList.add(pos2);
-        positionList.add(pos3);
-        positionList.add(pos4);
-
-        return positionList.get(index);
+    @Override
+    public CannonPosition getCannonPosition(int index) {
+        return CANNONS.get(index);
     }
 
     @Override
@@ -140,38 +140,17 @@ public class DhowEntity extends ContainerShip implements Bannerable, Sailable, C
         return 3.0D;
     }
 
+    /** The lantern at the stern. */
+    private static final List<Vec3> LIGHTS = List.of(new Vec3(-5.75D, 4.56D, 0.0D));
+
+    @Override
+    public List<Vec3> getLights() {
+        return LIGHTS;
+    }
+
     @Override
     public void waterSplash() {
-        Vec3 vector3d = this.getViewVector(0.0F);
-        float f0 = Mth.cos(this.getYRot() * ((float) Math.PI / 180F)) * 0.8F;
-        float f1 = Mth.sin(this.getYRot() * ((float) Math.PI / 180F)) * 0.8F;
-        float f0_1 = Mth.cos(this.getYRot() * ((float) Math.PI / 180F)) * 1.6F;
-        float f1_1 = Mth.sin(this.getYRot() * ((float) Math.PI / 180F)) * 1.6F;
-        float f2 = 2.5F - this.random.nextFloat() * 0.7F;
-        float f2_ = -1.3F - this.random.nextFloat() * 0.7F;
-        float x = 0;
-        for (int i = 0; i < 2; ++i) {
-            this.level().addParticle(ParticleTypes.DOLPHIN, this.getX() - vector3d.x * (double) f2 + (double) f0, this.getY() - vector3d.y + 0.5D, this.getZ() - vector3d.z * (double) f2 + (double) f1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.DOLPHIN, this.getX() - vector3d.x * (double) f2 - (double) f0, this.getY() - vector3d.y + 0.5D, this.getZ() - vector3d.z * (double) f2 - (double) f1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.DOLPHIN, this.getX() - vector3d.x * (double) f2 + (double) f0, this.getY() - vector3d.y + 0.5D, this.getZ() - vector3d.z * (double) f2 + (double) f1 * 1.1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.DOLPHIN, this.getX() - vector3d.x * (double) f2 - (double) f0, this.getY() - vector3d.y + 0.5D, this.getZ() - vector3d.z * (double) f2 - (double) f1 * 1.1, 0.0D, 0.0D, 0.0D);
-
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2 + (double) f0, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) f2 + (double) f1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2 - (double) f0, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) f2 - (double) f1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2 + (double) f0, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) f2 + (double) f1 * 1.1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2 - (double) f0, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) f2 - (double) f1 * 1.1, 0.0D, 0.0D, 0.0D);
-
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2_ + (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) + (double) f1_1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2_ - (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) - (double) f1_1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2_ + (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) + (double) f1_1 * 1.1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() - vector3d.x * (double) f2_ - (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) - (double) f1_1 * 1.1, 0.0D, 0.0D, 0.0D);
-
-            this.level().addParticle(ParticleTypes.BUBBLE, this.getX() - vector3d.x * (double) f2_ + (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) + (double) f1_1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.BUBBLE, this.getX() - vector3d.x * (double) f2_ - (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) - (double) f1_1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.BUBBLE, this.getX() - vector3d.x * (double) f2_ + (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) + (double) f1_1 * 1.1, 0.0D, 0.0D, 0.0D);
-            this.level().addParticle(ParticleTypes.BUBBLE, this.getX() - vector3d.x * (double) f2_ - (double) f0_1, this.getY() - vector3d.y + 0.8D, this.getZ() - vector3d.z * (double) (f2_ - x) - (double) f1_1 * 1.1, 0.0D, 0.0D, 0.0D);
-
-        }
+        ShipWake.splash(this, this.random, 4.4F, 0.5F, -4.9F, 1.0F);
     }
 
     @Override

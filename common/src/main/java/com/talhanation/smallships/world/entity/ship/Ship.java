@@ -125,6 +125,9 @@ public abstract class Ship extends Boat {
      */
     @Nullable public UUID leashHolderUuid;
 
+    /** the light blocks of the lanterns, server side only */
+    private final ShipLights lights = new ShipLights(this);
+
     /** live collision parts, server side only, see updateParts */
     private final List<ShipPartEntity> parts = new ArrayList<>();
 
@@ -243,6 +246,24 @@ public abstract class Ship extends Boat {
         if (this.getCustomName() == null) this.setCustomName(Component.literal(StringUtils.capitalize(EntityType.getKey(this.getType()).getPath().replace('_', ' '))));
     }
 
+    /**
+     * Where this ship gives light at night: x along the keel and positive
+     * towards the bow, y above the position of the entity, z sideways. Empty for a
+     * ship without lanterns.
+     */
+    public List<Vec3> getLights() {
+        return List.of();
+    }
+
+    /** From dusk to dawn, on every ship that still floats. */
+    public boolean areLanternsLit() {
+        return !this.getLights().isEmpty() && !this.isSunken() && ShipLights.isDark(this.level());
+    }
+
+    public ShipLights getShipLights() {
+        return this.lights;
+    }
+
     @Override
     public void tick() {
         // seat system: clean up assignments of passengers that left (server, every second)
@@ -261,6 +282,8 @@ public abstract class Ship extends Boat {
         if (this.getDamage() != hullDamageBeforeVanillaTick) this.setDamage(hullDamageBeforeVanillaTick);
 
         if (!this.level().isClientSide() && (this.parts.isEmpty() || this.tickCount % 20 == 0)) this.updateParts();
+
+        if (!this.level().isClientSide()) this.lights.tick();
 
         this.tickObstacleContact();
 
@@ -1230,6 +1253,8 @@ public abstract class Ship extends Boat {
 
     @Override
     public void remove(@NotNull RemovalReason removalReason) {
+        // a chunk on its way out must not be touched, the lights in it go out on their own
+        if (!this.level().isClientSide() && removalReason.shouldDestroy()) this.lights.clear();
         // parts must never outlive their ship, not even for a tick
         for (ShipPartEntity part : this.parts) part.discard();
         this.parts.clear();

@@ -125,6 +125,13 @@ public class DrakkarEntity extends ContainerShip implements Bannerable, Sailable
         return SEATS;
     }
 
+    /** The lantern at the stern. */
+    private static final List<Vec3> LIGHTS = List.of(new Vec3(-3.95D, 3.81D, 0.0D));
+
+    @Override
+    public List<Vec3> getLights() {
+        return LIGHTS;
+    }
 
     @Override
     public void waterSplash(){

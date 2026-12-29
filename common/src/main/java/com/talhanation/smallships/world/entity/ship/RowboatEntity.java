@@ -94,6 +94,14 @@ public class RowboatEntity extends ContainerShip implements Paddleable, Seatable
         return SEATS;
     }
 
+    /** The lantern at the stern. */
+    private static final List<Vec3> LIGHTS = List.of(new Vec3(-1.9D, 1.76D, 0.0D));
+
+    @Override
+    public List<Vec3> getLights() {
+        return LIGHTS;
+    }
+
     @Override
     public void waterSplash() {
         ShipWake.splash(this, this.random, 2.2F, 0.75F, -2.3F, 0.5F);

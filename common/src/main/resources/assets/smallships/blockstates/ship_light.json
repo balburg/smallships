@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "smallships:block/ship_light" }
+  }
+}

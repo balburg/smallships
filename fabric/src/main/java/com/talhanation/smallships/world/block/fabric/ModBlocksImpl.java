@@ -2,6 +2,7 @@ package com.talhanation.smallships.world.block.fabric;
 
 import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.world.block.DockyardBlock;
+import com.talhanation.smallships.world.block.ShipLightBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +29,7 @@ public class ModBlocksImpl {
                 .noOcclusion()
             )
         );
+        register(ShipLightBlock.ID, new ShipLightBlock());
     }
 
     private static void register(String id, Block block) {

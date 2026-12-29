@@ -34,6 +34,7 @@ import net.minecraft.world.phys.Vec3;
 import com.talhanation.smallships.config.SmallShipsConfig;
 import com.talhanation.smallships.config.SyncedServerConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.ShieldModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -70,6 +71,16 @@ public abstract class  ShipRenderer<T extends Ship> extends EntityRenderer<T> {
                 (type) -> Pair.of(
                         this.getTextureLocation(type),
                         this.createBoatModel(context, type))));
+    }
+
+    /** How bright the lanterns make their own ship, away from the lamps themselves. */
+    private static final int LANTERN_LIGHT = 10;
+
+    /** The light is taken in the middle of a ship, which is far from the lanterns on a long one. Public, as Forge makes it. */
+    @Override
+    public int getBlockLightLevel(@NotNull T shipEntity, @NotNull BlockPos blockPos) {
+        int level = super.getBlockLightLevel(shipEntity, blockPos);
+        return shipEntity.areLanternsLit() ? Math.max(level, LANTERN_LIGHT) : level;
     }
 
     protected abstract ShipModel<T> createBoatModel(EntityRendererProvider.Context context, Boat.Type type);
@@ -136,7 +147,15 @@ public abstract class  ShipRenderer<T extends Ship> extends EntityRenderer<T> {
 
 
         VertexConsumer vertexConsumer = multiBufferSource.getBuffer(shipModel.renderType(resourceLocation));
+        ModelPart lamps = shipModel.lamps();
+        boolean lit = lamps != null && shipEntity.areLanternsLit();
+        if (lamps != null) lamps.visible = !lit;
         shipModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        if (lit) {
+            lamps.visible = true;
+            renderBurning(lamps, poseStack, multiBufferSource, this.getTextureLocation(shipEntity));
+        }
+        this.renderDetails(shipEntity, poseStack, multiBufferSource, packedLight);
         poseStack.popPose();
 
         super.render(shipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
@@ -145,6 +164,16 @@ public abstract class  ShipRenderer<T extends Ship> extends EntityRenderer<T> {
             Entity holder = leashShip.getLeashHolder();
             if (holder != null) this.renderLeash(shipEntity, partialTicks, poseStack, multiBufferSource, holder);
         }
+    }
+
+    /** The panes of a burning lantern: as bright as they get, and a glow of the flame on top. */
+    protected static void renderBurning(ModelPart lamps, PoseStack poseStack, MultiBufferSource multiBufferSource, ResourceLocation texture) {
+        lamps.render(poseStack, multiBufferSource.getBuffer(RenderType.entityCutoutNoCull(texture)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        lamps.render(poseStack, multiBufferSource.getBuffer(RenderType.eyes(texture)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0.6F, 0.42F, 0.12F, 1.0F);
+    }
+
+    /** For what a ship carries besides its model, drawn in the pose of the model. */
+    protected void renderDetails(T shipEntity, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
     }
 
     private static final CannonModel cannonModel = new CannonModel();

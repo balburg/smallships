@@ -38,11 +38,17 @@ public class ClientInitializer {
         ShipRenderRegistry.registerSail(HulkEntity.class, new HulkSailModel());
 
         //MAST BANNER
-        ShipRenderRegistry.registerMastBanner(CogEntity.class, new CogMastBannerModel());
-        ShipRenderRegistry.registerMastBanner(GalleyEntity.class, new GalleyMastBannerModel());
+        ShipRenderRegistry.registerMastBanner(CogEntity.class, new PoleFlagsModel(
+                new Vector3f(-0.1F, 11.5F, 0.0F)));
+        ShipRenderRegistry.registerMastBanner(GalleyEntity.class, new PoleFlagsModel(
+                new Vector3f(0.0F, 9.3F, 0.0F)));
         ShipRenderRegistry.registerMastBanner(DrakkarEntity.class, new DrakkarMastBannerModel());
-        ShipRenderRegistry.registerMastBanner(DhowEntity.class, new DhowMastBannerModel());
-        ShipRenderRegistry.registerMastBanner(CaravelEntity.class, new CaravelMastBannerModel());
+        ShipRenderRegistry.registerMastBanner(DhowEntity.class, new PoleFlagsModel(
+                new Vector3f(2.4F, 10.3F, 0.0F),
+                new Vector3f(-1.7F, 8.9F, 0.0F)));
+        ShipRenderRegistry.registerMastBanner(CaravelEntity.class, new PoleFlagsModel(
+                new Vector3f(2.2F, 11.6F, 0.0F),
+                new Vector3f(-3.2F, 9.3F, 0.0F)));
         ShipRenderRegistry.registerMastBanner(CarrackEntity.class, new PoleFlagsModel(
                 new Vector3f(0.2F, 13.4F, 0.0F), new Vector3f(4.9F, 11.1F, 0.0F), new Vector3f(-4.9F, 10.7F, 0.0F)));
         ShipRenderRegistry.registerMastBanner(WarGalleyEntity.class, new PoleFlagsModel(
@@ -51,20 +57,25 @@ public class ClientInitializer {
                 new Vector3f(0.4F, 10.9F, 0.0F), new Vector3f(5.0F, 9.0F, 0.0F), new Vector3f(-4.3F, 8.6F, 0.0F)));
         ShipRenderRegistry.registerMastBanner(HulkEntity.class, new PoleFlagsModel(
                 new Vector3f(-0.4F, 13.2F, 0.0F), new Vector3f(-5.2F, 9.5F, 0.0F)));
-        ShipRenderRegistry.registerMastBanner(BriggEntity.class, new BriggMastBannerModel());
-        ShipRenderRegistry.registerMastBanner(GalleonEntity.class, new GalleonMastBannerModel());
+        ShipRenderRegistry.registerMastBanner(BriggEntity.class, new PoleFlagsModel(
+                new Vector3f(-1.5F, 13.5F, 0.0F),
+                new Vector3f(2.7F, 13.0F, 0.0F)));
+        ShipRenderRegistry.registerMastBanner(GalleonEntity.class, new PoleFlagsModel(
+                new Vector3f(0.0F, 16.0F, 0.0F),
+                new Vector3f(5.64F, 14.25F, 0.0F),
+                new Vector3f(-6.48F, 13.35F, 0.0F)));
 
         //SAIL BANNER
-        ShipRenderRegistry.registerSailBanner(CogEntity.class, new CogSailBannerModel());
-        ShipRenderRegistry.registerSailBanner(GalleyEntity.class, new GalleySailBannerModel());
+        ShipRenderRegistry.registerSailBanner(CogEntity.class, new ClothSailBannerModel(CogSailModel.MAIN));
+        ShipRenderRegistry.registerSailBanner(GalleyEntity.class, new ClothSailBannerModel(GalleySailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(DrakkarEntity.class, new DrakkarSailBannerModel());
-        ShipRenderRegistry.registerSailBanner(DhowEntity.class, new DhowSailBannerModel());
-        ShipRenderRegistry.registerSailBanner(CaravelEntity.class, new CaravelSailBannerModel());
+        ShipRenderRegistry.registerSailBanner(DhowEntity.class, new ClothSailBannerModel(DhowSailModel.MAIN));
+        ShipRenderRegistry.registerSailBanner(CaravelEntity.class, new ClothSailBannerModel(CaravelSailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(CarrackEntity.class, new ClothSailBannerModel(CarrackSailModel.MAIN, CarrackSailModel.FORE));
         ShipRenderRegistry.registerSailBanner(WarGalleyEntity.class, new ClothSailBannerModel(WarGalleySailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(XebecEntity.class, new ClothSailBannerModel(XebecSailModel.MAIN));
         ShipRenderRegistry.registerSailBanner(HulkEntity.class, new ClothSailBannerModel(HulkSailModel.MAIN));
-        ShipRenderRegistry.registerSailBanner(BriggEntity.class, new BriggSailBannerModel());
-        ShipRenderRegistry.registerSailBanner(GalleonEntity.class, new GalleonSailBannerModel());
+        ShipRenderRegistry.registerSailBanner(BriggEntity.class, new ClothSailBannerModel(BriggSailModel.MAIN, BriggSailModel.FORE));
+        ShipRenderRegistry.registerSailBanner(GalleonEntity.class, new ClothSailBannerModel(GalleonSailModel.MAIN, GalleonSailModel.FORE));
     }
 }

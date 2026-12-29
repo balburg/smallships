@@ -163,6 +163,14 @@ public class HulkEntity extends ContainerShip implements Bannerable, Sailable, C
         return 2;
     }
 
+    /** The lanterns at the stern, and the light they throw forward over a long deck. */
+    private static final List<Vec3> LIGHTS = List.of(new Vec3(-7.25D, 6.71D, 0.0D), new Vec3(2D, 4.81D, 0.0D));
+
+    @Override
+    public List<Vec3> getLights() {
+        return LIGHTS;
+    }
+
     @Override
     public void waterSplash() {
         ShipWake.splash(this, this.random, 5.4F, 1.2F, -5.6F, 1.5F);

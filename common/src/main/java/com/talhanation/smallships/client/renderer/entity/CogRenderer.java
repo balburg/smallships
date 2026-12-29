@@ -2,10 +2,13 @@ package com.talhanation.smallships.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.client.model.CogModel;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import com.talhanation.smallships.world.entity.ship.CogEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.vehicle.Boat;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,15 +23,20 @@ public class CogRenderer extends ShipRenderer<CogEntity> {
     }
 
     @Override
-    protected float getCannonHeightOffset(){
-        return 0.5F;
+    protected ResourceLocation getTextureLocation(Boat.Type type) {
+        return new ResourceLocation(SmallShipsMod.MOD_ID, "textures/entity/ship/timber/" + ShipRenderer.getNameFromType(type) + ".png");
+    }
+
+    @Override
+    protected float getCannonHeightOffset() {
+        return 1.29F;
     }
 
     @Override
     public void render(@NotNull CogEntity cogEntity, float entityYaw, float partialTicks, @NotNull PoseStack poseStack, @NotNull MultiBufferSource multiBufferSource, int packedLight) {
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - entityYaw));
-        poseStack.translate(0.0D, 3.1D,0.0D);
+        poseStack.translate(0.0D, ShipFrame.RENDER_LIFT, 0.0D);
         super.render(cogEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
     }
 }

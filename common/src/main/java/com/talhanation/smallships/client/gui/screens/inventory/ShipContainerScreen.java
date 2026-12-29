@@ -48,10 +48,10 @@ public class ShipContainerScreen extends AbstractContainerScreen<ShipContainerMe
     private static final int FITTING_BOX = 22;
     private static final int FITTING_PITCH = 24;
     /**
-     * A galleon carries ten guns plus two banners. In one column that is
-     * taller than the whole screen, so the panel grows in two.
+     * A galleon carries sixteen guns plus two banners. In one column that is
+     * taller than the whole screen, so the panel grows in three.
      */
-    private static final int FITTING_COLUMNS = 2;
+    private static final int FITTING_COLUMNS = 3;
 
     /** one removable fitting of the ship, rebuilt every frame */
     private record Fitting(DockyardAction.Kind kind, int index, ItemStack icon, Component name, int time) {

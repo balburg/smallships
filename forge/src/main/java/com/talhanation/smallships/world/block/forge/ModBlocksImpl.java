@@ -2,6 +2,7 @@ package com.talhanation.smallships.world.block.forge;
 
 import com.talhanation.smallships.SmallShipsMod;
 import com.talhanation.smallships.world.block.DockyardBlock;
+import com.talhanation.smallships.world.block.ShipLightBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,6 +30,7 @@ public class ModBlocksImpl {
                 .strength(3.5F)
                 .sound(SoundType.WOOD)
                 .noOcclusion()));
+        register(ShipLightBlock.ID, ShipLightBlock::new);
     }
 
     private static void register(String id, Supplier<Block> blockSupplier) {

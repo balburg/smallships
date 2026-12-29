@@ -157,6 +157,14 @@ public class WarGalleyEntity extends ContainerShip implements Bannerable, Sailab
         return 2;
     }
 
+    /** The lanterns at the stern, and the light they throw forward over a long deck. */
+    private static final List<Vec3> LIGHTS = List.of(new Vec3(-7.78D, 5.01D, 0.0D), new Vec3(2D, 4.31D, 0.0D));
+
+    @Override
+    public List<Vec3> getLights() {
+        return LIGHTS;
+    }
+
     @Override
     public void waterSplash() {
         ShipWake.splash(this, this.random, 6.2F, 0.7F, -5.8F, 1.1F);
