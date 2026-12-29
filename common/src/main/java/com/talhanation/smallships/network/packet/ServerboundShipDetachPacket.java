@@ -53,7 +53,7 @@ public record ServerboundShipDetachPacket(int shipId, int kind, int index) imple
         // the screen of THIS ship has to be open: the packet carries an entity
         // id, and without this check any id in the world would do
         if (!(player.containerMenu instanceof ShipContainerMenu menu) || menu.getContainerShip() != ship) return;
-        if (player.distanceToSqr(ship) > 64.0D) return;
+        if (!ship.isWithinReach(player)) return;
         // a ship on the stocks belongs to the dockyard, not to the crew
         if (ship.isInDockyardWork()) return;
 
