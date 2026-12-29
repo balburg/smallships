@@ -1,232 +1,124 @@
 package com.talhanation.smallships.client.model;
 
 import com.talhanation.smallships.SmallShipsMod;
+import com.talhanation.smallships.client.model.hull.Fittings;
+import com.talhanation.smallships.client.model.hull.HullBuilder;
+import com.talhanation.smallships.client.model.hull.HullBuilder.Edge;
+import com.talhanation.smallships.client.model.hull.HullBuilder.Frame;
+import com.talhanation.smallships.client.model.hull.HullBuilder.GunPort;
+import com.talhanation.smallships.client.model.hull.HullMaterial;
+import com.talhanation.smallships.client.model.hull.ShipFrame;
 import com.talhanation.smallships.world.entity.ship.CogEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
 
-public class CogModel extends ShipModel<CogEntity> {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(SmallShipsMod.MOD_ID, CogEntity.ID + "_model"), "main");
-	private final ModelPart cog;
-	private final ModelPart chest1;
-	private final ModelPart chest2;
-	private final ModelPart chest3;
-	private final ModelPart chest4;
-	private final ModelPart steer;
+/**
+ * Cog: a straight raked stem and sternpost, overlapping planks, wooden castles on
+ * posts and one square sail. All measures are blocks in the {@link ShipFrame}.
+ */
+public class CogModel extends TimberShipModel<CogEntity> {
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(SmallShipsMod.MOD_ID, CogEntity.ID + "_model"), "main");
 
-	public CogModel(ModelPart modelPart) {
-		this.cog = modelPart;
-		ModelPart cog = this.cog.getChild("Cog");
-		this.chest1 = cog.getChild("chest_1");
-		this.chest2 = cog.getChild("chest_2");
-		this.chest3 = cog.getChild("chest_3");
-		this.chest4 = cog.getChild("chest_4");
-		this.steer = cog.getChild("steer");
-	}
+    private static final float KEEL = -0.55F;
+    private static final float DECK = 1.05F;
+    private static final Frame[] FRAMES = {
+            new Frame(-3.9F, 0.12F, 0.45F, 2.75F, -1.0F), new Frame(-3.2F, 0.95F, 1.45F, 2.4F, -0.55F), new Frame(-2.0F, 1.55F, 1.95F, 2.05F, -0.2F),
+            new Frame(-0.5F, 1.8F, 2.1F, 1.85F), new Frame(1.0F, 1.75F, 2.05F, 1.85F), new Frame(2.3F, 1.35F, 1.75F, 2.05F, 0.25F),
+            new Frame(3.2F, 0.75F, 1.2F, 2.4F, 0.7F), new Frame(3.9F, 0.1F, 0.22F, 2.85F, 1.2F)};
+    /** one for each cannon of the entity */
+    private static final GunPort[] PORTS = {new GunPort(-1.3F, 1.36F, 1.8F), new GunPort(1.1F, 1.36F, 1.8F)};
 
+    public CogModel(ModelPart root) {
+        super(root);
+    }
 
-	public static LayerDefinition createBodyLayer() {
-		MeshDefinition meshdefinition = new MeshDefinition();
-		PartDefinition partdefinition = meshdefinition.getRoot();
+    public static LayerDefinition createBodyLayer() {
+        return build(ship -> {
+            buildHull(ship.group("hull"));
+            buildSternCastle(ship.group("stern_castle"));
+            buildForecastle(ship.group("forecastle"));
+            buildRigging(ship.group("rigging"));
 
-		PartDefinition Cog = partdefinition.addOrReplaceChild("Cog", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+            HullBuilder rudder = ship.group("rudder", -4.4F, 0.0F, 0.0F);
+            rudder.beam(HullMaterial.MAST, -4.2F, -0.6F, 0.0F, -5.32F, 3.0F, 0.0F, 0.16F, 0.42F);
+            rudder.beam(HullMaterial.MAST, -5.25F, 3.1F, 0.0F, -4.0F, 3.3F, 0.0F, 0.1F, 0.1F);
 
-		PartDefinition deck = Cog.addOrReplaceChild("deck", CubeListBuilder.create(), PartPose.offset(14.0F, 0.0F, 0.0F));
+            HullBuilder sheets = ship.group("sheets");
+            for (int side = -1; side <= 1; side += 2) {
+                sheets.rope(0.3F, 4.3F, 3.0F * side, -1.9F, 1.9F, 1.95F * side);
+            }
+            buildCargo(ship);
+        });
+    }
 
-		PartDefinition cube_r1 = deck.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(8, 0).addBox(28.0F, 0.0F, 2.0F, 24.0F, 15.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(28.0F, -15.0F, 2.0F, 24.0F, 15.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(10, 0).addBox(30.0F, 0.0F, 17.0F, 22.0F, 13.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(10, 0).addBox(30.0F, -13.0F, 17.0F, 22.0F, 13.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(0.0F, 0.0F, 2.0F, 28.0F, 16.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(30, 0).addBox(-42.5F, -6.5F, 13.0F, 12.0F, 13.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-13.0F, -17.0F, 2.0F, 13.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-13.0F, 14.0F, 2.0F, 13.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-28.0F, 0.0F, 2.0F, 28.0F, 14.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-28.0F, -14.0F, 2.0F, 28.0F, 14.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(0.0F, 16.0F, 2.0F, 18.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(0.0F, -19.0F, 2.0F, 18.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(0.0F, -16.0F, 2.0F, 28.0F, 16.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-14.0F, 0.0F, 0.0F, 1.5708F, 0.0F, 0.0F));
+    private static void buildHull(HullBuilder hull) {
+        hull.planking(FRAMES, KEEL, 6, 0.06F, PORTS, new float[]{0.45F, 0.97F});
+        hull.deck(HullMaterial.DECK, HullBuilder.outline(FRAMES, KEEL, DECK, -3.9F, -3.0F, -2.0F, -0.5F, 1.0F, 2.3F, 3.3F, 4.2F), DECK, 0.1F);
+        hull.beam(HullMaterial.DARK, 3.95F, -0.65F, 0.0F, 5.35F, 3.3F, 0.0F, 0.26F, 0.3F);
+        hull.beam(HullMaterial.DARK, -3.95F, -0.65F, 0.0F, -5.1F, 3.2F, 0.0F, 0.24F, 0.28F);
+        hull.box(HullMaterial.DARK, -3.95F, -0.75F, -0.13F, 3.95F, -0.52F, 0.13F);
+        // the deck beams come through the planking
+        for (float x : new float[]{-2.4F, -0.1F, 2.3F}) {
+            float z = HullBuilder.halfAt(FRAMES, KEEL, x, 1.0F) + 0.1F;
+            hull.boxes(HullMaterial.DARK, x - 0.1F, 0.92F, z - 0.13F, x + 0.1F, 1.14F, z + 0.13F);
+        }
+        Fittings.hatch(hull, 0.55F, 1.65F, 0.6F, DECK);
+        Fittings.anchors(hull, 3.55F, 1.3F, 1.32F);
+    }
 
-		PartDefinition bottom = Cog.addOrReplaceChild("bottom", CubeListBuilder.create().texOffs(4, 1).addBox(52.0F, -11.0F, -3.5F, 4.0F, 11.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(4, 1).addBox(52.0F, -24.0F, -3.5F, 4.0F, 13.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+    private static void buildSternCastle(HullBuilder castle) {
+        Edge[] deck = {new Edge(-5.6F, 1.5F), new Edge(-4.2F, 1.8F), new Edge(-2.5F, 2.0F)};
+        castle.deck(HullMaterial.DECK, deck, 3.35F, 0.0F);
+        castle.walls(HullMaterial.DARK, deck, 3.15F, 3.42F, 0.0F, 0.17F);
+        castle.box(HullMaterial.DARK, -2.58F, 3.15F, -2.0F, -2.42F, 3.42F, 2.0F);
+        castle.box(HullMaterial.DARK, -5.68F, 3.15F, -1.5F, -5.52F, 3.42F, 1.5F);
+        Fittings.battlement(castle, deck, 3.35F);
+        Fittings.breastwork(castle, -5.6F, 1.5F, 3.35F);
+        castle.box(HullMaterial.PLANK, -2.56F, 3.35F, -2.0F, -2.44F, 4.07F, -0.4F);
+        castle.box(HullMaterial.DARK, -2.59F, 4.03F, -2.0F, -2.41F, 4.17F, -0.4F);
+        castle.boxes(HullMaterial.DARK, -2.69F, DECK, 1.81F, -2.51F, 3.3F, 1.99F);
+        castle.boxes(HullMaterial.DARK, -3.79F, DECK, 1.46F, -3.61F, 3.3F, 1.64F);
+        castle.beams(HullMaterial.DARK, -4.3F, 2.3F, 0.75F, -5.4F, 3.25F, 1.25F, 0.14F, 0.18F);
+        castle.beams(HullMaterial.DARK, -2.6F, 2.5F, 1.9F, -3.3F, 3.2F, 1.85F, 0.12F, 0.14F);
+        castle.ladder(7, -2.4F, 3.35F, -1.1F, DECK, 0.25F, 0.9F);
+        Fittings.lantern(castle, -5.85F, 5.0F, 0.0F, 1.5F);
+        castle.box(HullMaterial.DARK, -5.9F, 3.45F, -0.05F, -5.6F, 3.55F, 0.05F);
+    }
 
-		PartDefinition cube_r2 = bottom.addOrReplaceChild("cube_r2", CubeListBuilder.create().texOffs(4, 1).addBox(-4.4937F, -19.3774F, -3.5F, 11.0F, 17.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 5).addBox(1.2752F, -40.9843F, -1.5F, 3.0F, 22.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(4, 0).addBox(-4.4937F, -2.3774F, -3.5F, 14.0F, 13.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-28.44F, 2.4938F, 0.0F, 0.0F, 0.0F, -0.4363F));
+    private static void buildForecastle(HullBuilder castle) {
+        Edge[] deck = {new Edge(3.7F, 1.45F), new Edge(4.7F, 1.15F), new Edge(5.7F, 0.85F)};
+        castle.deck(HullMaterial.DECK, deck, 3.35F, 0.0F);
+        castle.walls(HullMaterial.DARK, deck, 3.15F, 3.42F, 0.0F, 0.17F);
+        castle.box(HullMaterial.DARK, 3.62F, 3.15F, -1.45F, 3.78F, 3.42F, 1.45F);
+        Fittings.battlement(castle, deck, 3.35F);
+        Fittings.breastwork(castle, 5.7F, 0.85F, 3.35F);
+        castle.boxes(HullMaterial.DARK, 3.7F, 2.3F, 1.12F, 3.86F, 3.3F, 1.28F);
+        castle.beams(HullMaterial.DARK, 4.5F, 2.6F, 0.4F, 5.4F, 3.25F, 0.75F, 0.12F, 0.16F);
+        castle.ladder(7, 3.6F, 3.35F, 2.2F, DECK, -0.95F, -0.35F);
+    }
 
-		PartDefinition cube_r3 = bottom.addOrReplaceChild("cube_r3", CubeListBuilder.create().texOffs(5, 0).addBox(44.0F, -2.0F, -14.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(52.0F, -2.0F, -14.0F, 4.0F, 4.0F, 8.0F, new CubeDeformation(0.0F))
-				.texOffs(-4, 2).addBox(46.0F, -2.0F, -6.0F, 10.0F, 4.0F, 6.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(26.0F, -4.0F, -14.0F, 18.0F, 8.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(19, 5).addBox(48.0F, -4.0F, -3.0F, 4.0F, 8.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(17, 3).addBox(44.0F, -4.0F, -8.0F, 4.0F, 8.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(23, 5).addBox(48.0F, -4.0F, 0.0F, 4.0F, 8.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-6.0F, -4.0F, -14.0F, 22.0F, 8.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(16.0F, -4.0F, -14.0F, 10.0F, 8.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-28.0F, -4.0F, -14.0F, 22.0F, 8.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-28.0F, -4.0F, -7.0F, 22.0F, 8.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(5, 5).addBox(-28.0F, -4.0F, 0.0F, 5.0F, 8.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(4, 0).addBox(-24.0F, 4.0F, -3.0F, 18.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(4, 0).addBox(-24.0F, -14.0F, -3.0F, 18.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-6.0F, -14.0F, -3.0F, 24.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(18.0F, -14.0F, -3.0F, 10.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(18.0F, 4.0F, -3.0F, 10.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(28.0F, -14.0F, -3.0F, 20.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-6.0F, 4.0F, -3.0F, 24.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(28.0F, 4.0F, -3.0F, 20.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(28.0F, 3.0F, -8.0F, 16.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(28.0F, -13.0F, -8.0F, 16.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(18.0F, 3.0F, -8.0F, 10.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(18.0F, -13.0F, -8.0F, 10.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-6.0F, -13.0F, -8.0F, 24.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 0).addBox(-6.0F, 3.0F, -8.0F, 24.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(-20.0F, 3.0F, -8.0F, 14.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(-20.0F, -13.0F, -8.0F, 14.0F, 10.0F, 5.0F, new CubeDeformation(0.0F))
-				.texOffs(12, 1).addBox(-17.0F, 1.0F, -12.0F, 11.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(1, 1).addBox(-6.0F, 1.0F, -12.0F, 24.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(1, 1).addBox(18.0F, 1.0F, -12.0F, 10.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(1, 1).addBox(28.0F, 1.0F, -12.0F, 10.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(12, 1).addBox(-17.0F, -10.0F, -12.0F, 11.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(1, 1).addBox(-6.0F, -10.0F, -12.0F, 24.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(1, 1).addBox(18.0F, -10.0F, -12.0F, 10.0F, 9.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(1, 1).addBox(28.0F, -10.0F, -12.0F, 10.0F, 9.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 1.5708F, 0.0F, 0.0F));
+    private static void buildRigging(HullBuilder rigging) {
+        rigging.mast(-0.1F, DECK, 10.3F, 0.42F);
+        rigging.crowsNest(-0.1F, 9.9F);
+        Fittings.yard(rigging, -0.1F, 9.2F, 2.9F);
+        rigging.shrouds(-0.2F, 9.6F, 2.1F, 1.9F, 1.4F);
+        rigging.rope(5.4F, 3.4F, 0.0F, -0.1F, 10.0F, 0.0F);
+        rigging.rope(-5.6F, 4.1F, 0.0F, -0.1F, 10.0F, 0.0F);
+        Fittings.flagPole(rigging, -0.1F, 10.2F, 12.15F);
+    }
 
-		PartDefinition sides = Cog.addOrReplaceChild("sides", CubeListBuilder.create().texOffs(15, 36).addBox(-21.0F, -11.0F, -16.0F, 8.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(15, 36).addBox(-28.0F, -11.0F, -14.0F, 8.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(15, 36).addBox(-28.0F, -11.0F, 11.0F, 8.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-13.0F, -11.0F, -19.0F, 14.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(0.0F, -11.0F, -21.0F, 18.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(18.0F, -11.0F, -18.0F, 10.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(16, 36).addBox(-20.0F, -11.0F, 13.0F, 7.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-13.0F, -11.0F, 16.0F, 14.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(38.0F, -11.0F, -15.0F, 14.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 37).addBox(37.0F, -17.0F, -15.0F, 10.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(47.0F, -17.0F, -15.0F, 5.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(38.0F, -17.0F, 13.0F, 9.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(28.0F, -17.0F, -15.0F, 9.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(28.0F, -17.0F, 13.0F, 10.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(47.0F, -17.0F, 13.0F, 5.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-37.5F, -22.0F, -6.5F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-37.5F, -22.0F, 4.5F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-33.5F, -22.0F, 4.5F, 3.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-33.5F, -22.0F, -6.5F, 3.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-40.5F, -22.0F, 4.5F, 1.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-40.5F, -22.0F, -6.5F, 1.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(38.0F, -11.0F, 13.0F, 14.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(13, 37).addBox(28.0F, -11.0F, -15.0F, 10.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(13, 37).addBox(28.0F, -11.0F, 13.0F, 10.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(38.0F, -23.0F, 13.0F, 14.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(12, 36).addBox(28.0F, -23.0F, 13.0F, 10.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(28.0F, -29.0F, 13.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(38.0F, -29.0F, 13.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(47.0F, -29.0F, 13.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(47.0F, -29.0F, -16.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(38.0F, -29.0F, -16.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(28.0F, -29.0F, -16.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(38.0F, -23.0F, -16.0F, 14.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(12, 36).addBox(28.0F, -23.0F, -16.0F, 10.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(0.0F, -11.0F, 18.0F, 18.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(18.0F, -11.0F, 15.0F, 10.0F, 6.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition cube_r4 = sides.addOrReplaceChild("cube_r4", CubeListBuilder.create().texOffs(9, 37).addBox(-23.0F, -3.0F, 16.5F, 13.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-6.0F, -14.0F, -77.5F, 3.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-11.0F, -14.0F, -77.5F, 3.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-16.0F, -14.0F, -77.5F, 3.0F, 4.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(-23.0F, -9.0F, 16.5F, 11.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(4, 37).addBox(-6.5F, -9.0F, 16.5F, 10.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(9, 37).addBox(-9.5F, -3.0F, 16.5F, 13.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-23.0F, -21.0F, 16.5F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-14.0F, -21.0F, 16.5F, 9.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-23.0F, -15.0F, 16.5F, 13.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-9.5F, -15.0F, 16.5F, 13.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-1.5F, -21.0F, 16.5F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-9.5F, -15.0F, -8.0F, 13.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-1.5F, -21.0F, -8.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-14.0F, -21.0F, -8.0F, 9.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-23.0F, -21.0F, -8.0F, 5.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 36).addBox(-23.0F, -15.0F, -8.0F, 13.0F, 6.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(35.0F, -8.0F, -9.5F, 0.0F, 1.5708F, 0.0F));
-
-		PartDefinition cube_r5 = sides.addOrReplaceChild("cube_r5", CubeListBuilder.create().texOffs(8, 36).addBox(4.5F, -3.0F, 7.5F, 10.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(11, 36).addBox(-7.5F, -3.0F, 7.5F, 10.0F, 6.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-20.5F, -8.0F, -3.5F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition mast_1 = Cog.addOrReplaceChild("mast_1", CubeListBuilder.create().texOffs(8, 0).addBox(-15.0F, -15.0F, -0.5F, 3.0F, 15.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(-15.0F, -30.0F, -0.5F, 3.0F, 15.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(-15.0F, -45.0F, -0.5F, 3.0F, 15.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(-15.0F, -60.0F, -0.5F, 3.0F, 15.0F, 3.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 0).addBox(-15.0F, -75.0F, -0.5F, 3.0F, 15.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(14.0F, -5.0F, -1.0F));
-
-		PartDefinition cube_r6 = mast_1.addOrReplaceChild("cube_r6", CubeListBuilder.create(), PartPose.offsetAndRotation(-47.5F, -15.5F, 1.0F, 0.0F, 0.0F, -0.7854F));
-
-		PartDefinition mast_oben = Cog.addOrReplaceChild("mast_oben", CubeListBuilder.create().texOffs(0, 7).addBox(-3.0F, -69.0F, -16.0F, 2.0F, 2.0F, 16.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 5).addBox(-3.0F, -69.0F, -34.0F, 2.0F, 2.0F, 18.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 6).addBox(-3.0F, -69.0F, 0.0F, 2.0F, 2.0F, 16.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 6).addBox(-3.0F, -69.0F, 16.0F, 2.0F, 2.0F, 18.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition chest_1 = Cog.addOrReplaceChild("chest_1", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition chest_1_r1 = chest_1.addOrReplaceChild("chest_1_r1", CubeListBuilder.create().texOffs(96, 38).addBox(-13.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(47.0F, -9.0F, 0.0F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r7 = chest_1.addOrReplaceChild("cube_r7", CubeListBuilder.create().texOffs(30, 55).addBox(-0.2501F, 3.65F, 9.75F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(30, 55).addBox(-11.2501F, 3.65F, 9.75F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(30, 55).addBox(-5.2501F, 3.65F, 9.75F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(27.75F, -11.75F, -8.25F, 0.0F, 1.5708F, 0.0F));
-
-		PartDefinition cube_r8 = chest_1.addOrReplaceChild("cube_r8", CubeListBuilder.create().texOffs(30, 55).addBox(0.0F, 5.5F, -10.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(19.0F, -15.5F, -18.0F, 1.5708F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r9 = chest_1.addOrReplaceChild("cube_r9", CubeListBuilder.create().texOffs(30, 55).addBox(58.0F, -19.0F, 25.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(31.0F, 9.0F, -75.0F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r10 = chest_1.addOrReplaceChild("cube_r10", CubeListBuilder.create(), PartPose.offsetAndRotation(22.0F, -9.0F, -1.0F, 0.0F, 3.1416F, 0.0F));
-
-		PartDefinition chest_4 = Cog.addOrReplaceChild("chest_4", CubeListBuilder.create(), PartPose.offset(1.0F, -11.5F, 2.0F));
-
-		PartDefinition cube_r11 = chest_4.addOrReplaceChild("cube_r11", CubeListBuilder.create().texOffs(64, 29).addBox(-11.0001F, -1.5F, 28.0F, 6.0F, 5.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 1.5708F, 0.0F));
-
-		PartDefinition cube_r12 = chest_4.addOrReplaceChild("cube_r12", CubeListBuilder.create().texOffs(30, 55).addBox(40.9999F, -19.0F, -30.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(3.0F, 20.5F, -42.0F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r13 = chest_4.addOrReplaceChild("cube_r13", CubeListBuilder.create().texOffs(50, 47).addBox(45.9999F, -17.0F, -41.25F, 7.0F, 3.0F, 13.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 20.5F, -42.0F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition chest_2 = Cog.addOrReplaceChild("chest_2", CubeListBuilder.create(), PartPose.offset(19.0F, -15.5F, 15.0F));
-
-		PartDefinition cube_r14 = chest_2.addOrReplaceChild("cube_r14", CubeListBuilder.create().texOffs(30, 55).addBox(-1.0F, 6.5F, -10.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 1.5708F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r15 = chest_2.addOrReplaceChild("cube_r15", CubeListBuilder.create().texOffs(30, 55).addBox(56.0F, -19.0F, 14.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(30, 55).addBox(32.0F, -25.0F, -18.0F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(12.0F, 24.5F, -57.0F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r16 = chest_2.addOrReplaceChild("cube_r16", CubeListBuilder.create(), PartPose.offsetAndRotation(3.0F, 6.5F, -16.0F, 0.0F, 3.1416F, 0.0F));
-
-		PartDefinition cube_r17_r1 = cube_r16.addOrReplaceChild("cube_r17_r1", CubeListBuilder.create().texOffs(96, 38).addBox(4.0001F, -4.0F, -14.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-15.0F, 0.0F, -1.5F, 0.0F, 1.5708F, 0.0F));
-
-		PartDefinition cube_r16_r1 = cube_r16.addOrReplaceChild("cube_r16_r1", CubeListBuilder.create().texOffs(96, 38).addBox(4.0001F, -4.0F, -14.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-15.0F, 0.0F, 7.5F, 0.0F, 1.5708F, 0.0F));
-
-		PartDefinition chest_3 = Cog.addOrReplaceChild("chest_3", CubeListBuilder.create(), PartPose.offsetAndRotation(3.5F, 0.0F, 12.5F, 0.0F, 3.1416F, 0.0F));
-
-		PartDefinition cube_r17 = chest_3.addOrReplaceChild("cube_r17", CubeListBuilder.create().texOffs(30, 55).addBox(32.9999F, -19.0F, 32.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(31, 56).addBox(32.9999F, -19.0F, 28.0F, 4.0F, 5.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(4.5F, 9.0F, -20.5F, 0.0F, -1.5708F, 0.0F));
-
-		PartDefinition cube_r18 = chest_3.addOrReplaceChild("cube_r18", CubeListBuilder.create().texOffs(96, 38).addBox(-4.0001F, -4.0F, -28.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-4.5F, -9.0F, 20.5F, 0.0F, 1.5708F, 0.0F));
-
-		PartDefinition steer = Cog.addOrReplaceChild("steer", CubeListBuilder.create().texOffs(4, 1).addBox(0.0F, 0.0F, -1.0F, 6.0F, 12.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(4, 1).addBox(0.0F, -14.0F, -1.0F, 6.0F, 14.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(56.0F, 2.0F, 0.0F));
-
-		PartDefinition BannerStick = Cog.addOrReplaceChild("BannerStick", CubeListBuilder.create().texOffs(8, 0).addBox(0.0F, -94.0F, -0.5F, 1.0F, 15.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -1.0F, 0.0F));
-
-		return LayerDefinition.create(meshdefinition, 128, 64);
-	}
- 	@Override
-	public void setupAnim(@NotNull CogEntity cogEntity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.chest1.visible = cogEntity.getInvFillState() >= 15;
-		this.chest2.visible = cogEntity.getInvFillState() >= 30;
-		this.chest3.visible = cogEntity.getInvFillState() >= 60;
-		this.chest4.visible = cogEntity.getInvFillState() >= 90;
-
-		this.steer.yRot = -cogEntity.getRotSpeed() * 0.25F;
-	}
-
-	@Override
-	public @NotNull ModelPart root() {
-		return this.cog;
-	}
+    private static void buildCargo(HullBuilder ship) {
+        HullBuilder first = ship.group("cargo_0");
+        Fittings.barrel(first, 2.3F, DECK, 0.65F);
+        Fittings.barrel(first, 2.3F, DECK, 1.25F);
+        HullBuilder second = ship.group("cargo_1");
+        Fittings.bale(second, -2.35F, DECK, -1.2F, 0.6F, 0.5F, 0.7F);
+        Fittings.bale(second, -2.3F, 1.55F, -1.1F, 0.5F, 0.4F, 0.5F);
+        HullBuilder third = ship.group("cargo_2");
+        Fittings.barrel(third, 1.95F, DECK, -1.25F);
+        Fittings.bale(third, 0.8F, 1.22F, -0.4F, 0.6F, 0.5F, 0.8F);
+        Fittings.chest(ship.group("cargo_3"), -3.4F, DECK, -0.4F);
+    }
 }

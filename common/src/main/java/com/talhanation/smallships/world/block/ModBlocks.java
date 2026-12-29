@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 public class ModBlocks {
 
     public static final Block DOCKYARD = getBlock("dockyard");
+    public static final Block SHIP_LIGHT = getBlock(ShipLightBlock.ID);
 
     @ExpectPlatform
     public static Block getBlock(String id) {

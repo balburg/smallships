@@ -57,7 +57,7 @@ public class CarrackModel extends ShipModel<CarrackEntity> {
         sheets.rope(-7.1F, 6.6F, 0.3F, -6.7F, 5.5F, 0.0F);
 
         buildCargo(ship);
-        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_SIZE);
+        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_HEIGHT);
     }
 
     private static void buildHull(HullBuilder hull) {

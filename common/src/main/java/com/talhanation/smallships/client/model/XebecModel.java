@@ -59,7 +59,7 @@ public class XebecModel extends ShipModel<XebecEntity> {
             float x = i < 2 ? -0.95F : 0.55F;
             CarrackModel.chest(ship.group("cargo_" + i), x, 0.85F, i % 2 == 0 ? -0.85F : 0.05F);
         }
-        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_SIZE);
+        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_HEIGHT);
     }
 
     private static void buildHull(HullBuilder hull) {

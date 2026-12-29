@@ -1,5 +1,6 @@
 package com.talhanation.smallships.world.dockyard;
 
+import com.talhanation.smallships.world.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
@@ -44,7 +45,7 @@ public class WaterSpawnFinder {
                 BlockPos pos = center.offset(dx, 0, dz);
                 if (!isWaterSurface(level, pos)) return false;
                 for (int dy = 1; dy <= AIR_HEIGHT; dy++) {
-                    if (!level.getBlockState(pos.above(dy)).isAir()) return false;
+                    if (!isFree(level, pos.above(dy))) return false;
                 }
             }
         }
@@ -53,6 +54,11 @@ public class WaterSpawnFinder {
 
     private static boolean isWaterSurface(Level level, BlockPos pos) {
         FluidState fluidState = level.getFluidState(pos);
-        return fluidState.getType().isSame(Fluids.WATER) && level.getBlockState(pos.above()).isAir();
+        return fluidState.getType().isSame(Fluids.WATER) && isFree(level, pos.above());
+    }
+
+    /** The light of another ships' lantern is in nobodys' way. */
+    private static boolean isFree(Level level, BlockPos pos) {
+        return level.getBlockState(pos).isAir() || level.getBlockState(pos).is(ModBlocks.SHIP_LIGHT);
     }
 }

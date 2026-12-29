@@ -154,6 +154,14 @@ public class XebecEntity extends ContainerShip implements Bannerable, Sailable, 
         return 3;
     }
 
+    /** The lantern at the stern. */
+    private static final List<Vec3> LIGHTS = List.of(new Vec3(-7.9D, 4.91D, 0.0D));
+
+    @Override
+    public List<Vec3> getLights() {
+        return LIGHTS;
+    }
+
     @Override
     public void waterSplash() {
         ShipWake.splash(this, this.random, 5.8F, 0.4F, -5.3F, 1.0F);

@@ -246,4 +246,68 @@ public abstract class ClothSail {
             return new Vector3f(this.tack).lerp(this.peak, first ? 0.04F : 0.96F).add(0.0F, -0.1F, 0.0F);
         }
     }
+
+    /**
+     * A four cornered fore-and-aft sail: a settee under its slanting yard, or
+     * the sail between a gaff and a boom.
+     */
+    public static class Quad extends ClothSail {
+        private final Vector3f headFore;
+        private final Vector3f headAft;
+        private final Vector3f footAft;
+        private final Vector3f footFore;
+        private final float belly;
+
+        public Quad(Vector3f headFore, Vector3f headAft, Vector3f footAft, Vector3f footFore, float belly) {
+            this.headFore = headFore;
+            this.headAft = headAft;
+            this.footAft = footAft;
+            this.footFore = footFore;
+            this.belly = belly;
+        }
+
+        /** u runs along the yard towards the stern, v from the yard to the foot. */
+        @Override
+        public Vector3f point(float set, float u, float v) {
+            Vector3f head = new Vector3f(this.headFore).lerp(this.headAft, 0.02F + 0.96F * u);
+            Vector3f foot = new Vector3f(this.footFore).lerp(this.footAft, u);
+            Vector3f point = head.lerp(foot, v * set);
+            point.z += this.belly * set * (float) Math.sin(Math.PI * v) * (0.35F + 0.65F * u);
+            point.y -= 0.05F;
+            return point;
+        }
+
+        /** Upright before the after edge. Only a full sail hangs flat enough to show it. */
+        @Override
+        public Vector2f bannerPoint(float set, float across, float down) {
+            if (set < 1.0F) return null;
+            float height = (this.headAft.y - this.footAft.y) * 0.5F;
+            float x = this.footAft.x + height * (0.15F + 0.5F * across);
+            float y = this.footAft.y + height * (1.2F - down);
+            // the corners span a bilinear patch, which is turned around step by step
+            Vector2f place = new Vector2f(0.8F, 0.5F);
+            for (int step = 0; step < 6; step++) {
+                Vector3f here = this.flat(place.x, place.y);
+                final float delta = 0.01F;
+                Vector3f alongU = this.flat(place.x + delta, place.y).sub(here).div(delta);
+                Vector3f alongV = this.flat(place.x, place.y + delta).sub(here).div(delta);
+                float missX = x - here.x;
+                float missY = y - here.y;
+                float determinant = alongU.x * alongV.y - alongU.y * alongV.x;
+                place.x += (missX * alongV.y - missY * alongV.x) / determinant;
+                place.y += (alongU.x * missY - alongU.y * missX) / determinant;
+            }
+            return place;
+        }
+
+        private Vector3f flat(float u, float v) {
+            Vector3f head = new Vector3f(this.headFore).lerp(this.headAft, 0.02F + 0.96F * u);
+            return head.lerp(new Vector3f(this.footFore).lerp(this.footAft, u), v);
+        }
+
+        @Override
+        protected Vector3f yardEnd(boolean first) {
+            return new Vector3f(this.headFore).lerp(this.headAft, first ? 0.04F : 0.96F).add(0.0F, -0.1F, 0.0F);
+        }
+    }
 }

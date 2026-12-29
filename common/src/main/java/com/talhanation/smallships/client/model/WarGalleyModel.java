@@ -69,7 +69,7 @@ public class WarGalleyModel extends ShipModel<WarGalleyEntity> {
         ship.group("sheets").rope(-4.1F, 4.1F, 0.4F, -5.0F, 2.5F, 0.6F);
 
         buildCargo(ship);
-        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_SIZE);
+        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_HEIGHT);
     }
 
     private static float benchX(int bench) {

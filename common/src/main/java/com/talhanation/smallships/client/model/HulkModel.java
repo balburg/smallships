@@ -1,6 +1,7 @@
 package com.talhanation.smallships.client.model;
 
 import com.talhanation.smallships.SmallShipsMod;
+import com.talhanation.smallships.client.model.hull.Fittings;
 import com.talhanation.smallships.client.model.hull.HullBuilder;
 import com.talhanation.smallships.client.model.hull.HullBuilder.Edge;
 import com.talhanation.smallships.client.model.hull.HullBuilder.GunPort;
@@ -70,7 +71,7 @@ public class HulkModel extends ShipModel<HulkEntity> {
         sheets.rope(-7.2F, 5.5F, 0.3F, -6.95F, 4.3F, 0.3F);
 
         buildCargo(ship);
-        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_SIZE);
+        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_HEIGHT);
     }
 
     private static void buildHull(HullBuilder hull) {
@@ -148,6 +149,10 @@ public class HulkModel extends ShipModel<HulkEntity> {
         for (int i = -1; i <= 1; i++) {
             castle.beam(HullMaterial.DARK, -6.0F, 2.4F, i * 1.0F, -6.85F, 3.3F, i * 1.4F, 0.16F, 0.2F);
         }
+
+        // a lantern behind the breastwork
+        Fittings.lantern(castle, -7.25F, 5.7F, 0.0F, 2.1F);
+        castle.box(HullMaterial.DARK, -7.3F, 3.65F, -0.05F, -7.0F, 3.75F, 0.05F);
 
         // painted shields of a free city
         float[][] shields = {{-6.2F, 2.02F}, {-5.1F, 2.18F}, {-4.0F, 2.36F}};

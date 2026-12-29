@@ -57,7 +57,7 @@ public class RowboatModel extends ShipModel<RowboatEntity> {
             buildOar(ship, "oar_starboard_" + i, i, 1);
         }
         CarrackModel.chest(ship.group("cargo"), -1.15F, 0.17F, -0.4F);
-        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_SIZE);
+        return LayerDefinition.create(mesh, HullMaterial.TEXTURE_SIZE, HullMaterial.TEXTURE_HEIGHT);
     }
 
     private static void buildHull(HullBuilder hull) {

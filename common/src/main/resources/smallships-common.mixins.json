@@ -17,6 +17,7 @@
     "entity.EntityMixin",
     "entity.LivingEntityMixin",
     "entity.ServerEntityMixin",
+    "entity.ServerGamePacketListenerImplMixin",
     "zooming.client.EntityRenderDispatcherMixin"
   ],
   "injectors": {
