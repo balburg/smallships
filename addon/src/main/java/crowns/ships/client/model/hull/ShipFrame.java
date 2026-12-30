@@ -1,5 +1,6 @@
 package crowns.ships.client.model.hull;
 
+import crowns.ships.entity.CrownShip;
 import org.joml.Vector3f;
 
 /**
@@ -15,7 +16,7 @@ public final class ShipFrame {
     /** Height of the waterline above the entity position of a floating ship with the usual 1.25 box. */
     public static final float WATERLINE = 0.81F;
     /** What the renderer lifts the model by, see the {@code render} of the ship renderers. */
-    public static final float RENDER_LIFT = 2.15F;
+    public static final float RENDER_LIFT = CrownShip.RENDER_LIFT;
     /** Model units per block: 16, less the 1.3 the ShipRenderer scales the model up by. */
     public static final float UNITS = 16.0F / 1.3F;
 

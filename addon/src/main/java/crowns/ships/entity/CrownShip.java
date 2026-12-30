@@ -26,6 +26,9 @@ public abstract class CrownShip extends ContainerShip implements Seatable, Leash
     /** as far as a chest can be used */
     private static final double REACH = 8.0D;
 
+    /** How far above its position a ship is drawn, in blocks. */
+    public static final float RENDER_LIFT = 2.15F;
+
     /** How many of each material the dockyard asks for to improve a ship. */
     protected record UpgradeCosts(int ironScantlings, int cottonSails, int copperPlating) {
     }
@@ -74,6 +77,12 @@ public abstract class CrownShip extends ContainerShip implements Seatable, Leash
     @Override
     public BiomeModifierType getBiomeModifierType() {
         return this.config.water().get();
+    }
+
+    /** Small Ships lets the cannon balls start from here, so that they leave the barrels where these are drawn. */
+    @Override
+    public float getRenderPoseHeight() {
+        return RENDER_LIFT;
     }
 
     @Override
