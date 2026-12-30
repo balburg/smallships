@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crowns_ships:item/warped_ocean_dhow"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "crowns_ships:block/ship_light" }
+  }
+}
