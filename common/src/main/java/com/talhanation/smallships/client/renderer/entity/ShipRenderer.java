@@ -133,13 +133,17 @@ public abstract class  ShipRenderer<T extends Ship> extends EntityRenderer<T> {
         }
         if (shipEntity instanceof Bannerable bannerShipEntity) {
             renderBanner(bannerShipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
-            renderSailBanner(bannerShipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
         }
         if (shipEntity instanceof Paddleable paddleShipEntity) {
             renderPaddle(paddleShipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
         }
         if (shipEntity instanceof Sailable sailShipEntity) {
             renderSail(sailShipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
+        }
+        // after the sail and never right after the flag at the mast: both use one render type, and side by side they would
+        // be sorted and drawn as one batch. Apart, the flag is drawn the same whether the sails are open or shut
+        if (shipEntity instanceof Bannerable bannerShipEntity) {
+            renderSailBanner(bannerShipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);
         }
         if (shipEntity instanceof Shieldable shieldShipEntity) {
             renderShields(shieldShipEntity, entityYaw, partialTicks, poseStack, multiBufferSource, packedLight);

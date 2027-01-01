@@ -37,6 +37,12 @@ public class PoleFlagsModel extends MastBannerModel {
         return LayerDefinition.create(mesh, 64, 64);
     }
 
+    /** A banner on its side with its top at the pole, seen from its front: unmirrored it would read backwards. */
+    @Override
+    protected boolean isGroupMirrored(int groupIndex) {
+        return true;
+    }
+
     @Override
     public void setupAnim(float windOffset, float bannerWaveAngle) {
         super.setupAnim(windOffset, bannerWaveAngle);

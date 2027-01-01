@@ -13,6 +13,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2f;
@@ -65,6 +67,9 @@ public class ClothSailBannerModel extends SailBannerModel {
             this.lay(this.sails[i], set, i * 2, 1.0F);
             this.lay(this.sails[i], set, i * 2 + 1, -1.0F);
         }
+        // Small Ships draws this right after the flag at the mast, in the same render type, so both would be sorted as one
+        // batch. Asking for another type in between ends that batch: the flag is drawn the same with open and shut sails
+        bufferSource.getBuffer(RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS));
         super.render(ship, bannerStack, poseStack, bufferSource, packedLight);
     }
 
@@ -103,12 +108,6 @@ public class ClothSailBannerModel extends SailBannerModel {
     private static Vector3f onSail(ClothSail sail, float set, float across, float down) {
         Vector2f place = sail.bannerPoint(set, across, down);
         return place == null ? null : sail.point(set, place.x, place.y);
-    }
-
-    /** The tiles face outwards on both sides, which is against the reading direction of the strips. */
-    @Override
-    protected boolean isGroupMirrored(int groupIndex) {
-        return true;
     }
 
     @Override
