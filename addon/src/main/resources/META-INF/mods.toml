@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="crowns_ships"
+version="${version}"
+displayName="Crowns Ships"
+description='''
+An addon for Small Ships with eleven more ships of the late Middle Ages and the age of discovery:
+rowing boat, scout galley, war galley, xebec, ocean dhow, lateen caravel, Hanse cog, hulk, royal brig, carrack and great galleon.
+All are built at the dockyard, and their lanterns burn at night.
+Not made or endorsed by the authors of Small Ships.
+'''
+
+[[dependencies.crowns_ships]]
+modId="forge"
+mandatory=true
+versionRange="[47.3,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.crowns_ships]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.crowns_ships]]
+modId="smallships"
+mandatory=true
+versionRange="[2.0.2,)"
+ordering="AFTER"
+side="BOTH"

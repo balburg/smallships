@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "crowns/ships/mixin/DeckStepsMixin": {
+      "isPlayerCollidingWithAnythingNew": "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;m_288208_(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/world/phys/AABB;DDD)Z",
+      "Lnet/minecraft/world/level/LevelReader;getCollisions(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;": "Lnet/minecraft/world/level/LevelReader;m_186431_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;"
+    }
+  },
+  "data": {
+    "searge": {
+      "crowns/ships/mixin/DeckStepsMixin": {
+        "isPlayerCollidingWithAnythingNew": "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;m_288208_(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/world/phys/AABB;DDD)Z",
+        "Lnet/minecraft/world/level/LevelReader;getCollisions(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;": "Lnet/minecraft/world/level/LevelReader;m_186431_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/lang/Iterable;"
+      }
+    }
+  }
+}

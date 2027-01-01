@@ -1,0 +1,60 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+group = 'crowns'
+version = mod_version
+base { archivesName = "crowns-ships-forge-${minecraft_version}" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets {
+    stubs // see IForgeEntity in there
+    main { compileClasspath = stubs.output + compileClasspath }
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            // Small Ships and this addon both bring mixins written for the names of the real game
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            args '--mixin.config=crowns_ships.mixins.json'
+            mods { crowns_ships { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // only to build and to run it here: players install Small Ships themselves
+    compileOnly fg.deobf("maven.modrinth:small-ships:${smallships_version}")
+    runtimeOnly fg.deobf("maven.modrinth:small-ships:${smallships_version}")
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('META-INF/mods.toml') { expand version: project.version }
+}
+
+jar {
+    manifest { attributes 'MixinConfigs': 'crowns_ships.mixins.json', 'Implementation-Version': project.version }
+    finalizedBy 'reobfJar'
+}

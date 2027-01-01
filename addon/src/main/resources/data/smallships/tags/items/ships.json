@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "#crowns_ships:carracks",
+    "#crowns_ships:war_galleys",
+    "#crowns_ships:xebecs",
+    "#crowns_ships:hulks",
+    "#crowns_ships:rowboats",
+    "#crowns_ships:hanse_cogs",
+    "#crowns_ships:lateen_caravels",
+    "#crowns_ships:royal_brigs",
+    "#crowns_ships:scout_galleys",
+    "#crowns_ships:ocean_dhows",
+    "#crowns_ships:great_galleons"
+  ]
+}

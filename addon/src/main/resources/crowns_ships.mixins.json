@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "crowns.ships.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "crowns_ships.refmap.json",
+  "mixins": ["DeckStepsMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
